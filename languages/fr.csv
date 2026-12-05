@@ -1,0 +1,243 @@
+en,fr,description,file,hash
+"POST request required.","Requête POST requise.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f379d4ebf2b215d7803cc3bc0be5ea70
+"Permission denied.","Permission refusée.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a90e69e0c34a0f5858d7d494e3b713c7
+"Profile exports are disabled in demo mode.","Les exports de profil sont désactivés en mode démo.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,dbcc9a7098243895e1a6c0f68e9d7be4
+"Invalid or missing CSRF token.","Jeton CSRF invalide ou manquant.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0151edf6c2700825daa857fcd81f195e
+"You do not have permission to access this export job.","Vous n'êtes pas autorisé à accéder à cette tâche d'exportation.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4c5e852926364c82a4eed11d4ce07e32
+"Export job not found.","Tâche d’export introuvable.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,48f5fcf09df160e7afc3dc163c9a1897
+"Unsupported chunk operation.","Opération par lots non prise en charge.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,63f6a123ec3e6b01130a25aa11cdc1f4
+"File uploads are disabled in demo mode.","Les téléversements de fichiers sont désactivés en mode démo.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,750553c392521ed6606607125fa88b8f
+"Please select a valid screenshot image.","Veuillez sélectionner une capture d’écran valide.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3b47710b21e3964361f01a37f0d376b3
+"Uploaded screenshot file is unreadable.","Le fichier de capture téléversé est illisible.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2c9d1a670266558b118ea47359d633aa
+"Screenshot must be under 5 MB.","La capture d’écran doit faire moins de 5 Mo.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f481b79b770e5d0086a122f366175d87
+"Unsupported image extension. Allowed: PNG, JPG, WEBP, GIF.","Extension d’image non prise en charge. Autorisées : PNG, JPG, WEBP, GIF.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fc3aaa0571d7e7ff680c1c84164b47b7
+"Uploaded file is not a valid image.","Le fichier téléversé n’est pas une image valide.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,686dbb0fdfa96347664176d487b18cff
+"Failed to store uploaded screenshot.","Échec de l’enregistrement de la capture d’écran.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0c5df6336006ae692e2b9de216ee54ae
+"Screenshot failed file security validation.","La capture d’écran a échoué à la validation de sécurité.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,931107e9f460ed8a7049dea11f6dbd17
+"You do not have permission to download exported site profiles.","Vous n’avez pas la permission de télécharger les profils exportés.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4a66ffbf066c2cf308ff1e4cd78cdf3f
+"Profile downloads are disabled in demo mode.","Les téléchargements de profils sont désactivés en mode démo.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6980ca3686a5b3e6e2dbfa7c408af912
+"Profile not specified.","Profil non spécifié.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,85e92897ae57ba66a207b3ec70d608de
+"Requested site profile ZIP archive was not found.","L’archive ZIP du profil demandée est introuvable.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,d8d2f7679d380169791ae530b8dd6b80
+"Superuser access is required to download profiles with missing metadata manifests.","Un accès Superutilisateur est requis pour télécharger les profils dont le manifeste de métadonnées est manquant.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,7bcdc5d6a4bc26204c7532c832752697
+"Superuser access is required to download profiles containing user accounts or unredacted secrets.","Un accès Superuser est requis pour télécharger des profils contenant des utilisateurs ou des secrets non masqués.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fe14035228e25f87e180ce0ba2c98882
+"Access denied.","Accès refusé.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,652122103181aa2752efaecab300edf0
+"Screenshot not found.","Capture d’écran introuvable.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,47e2b3d56fbce3348bdb966d9fda1b25
+"Profiles Library","Bibliothèque de profils",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e7b14c9c18d788e308f33278601eca09
+"Export Workbench","Atelier d’export",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,cd5389b7a192206d439db6416d72e010
+"Presets & CLI","Préréglages & CLI",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3b892cf023b301b46ccf6f0094d0ca7c
+"Export Site Profile","Exporter le profil du site",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e3f6d27620bf5a504090f88876844f7b
+"Audit your site, scrub credentials, package distributable profiles, and verify installer readiness.","Auditez votre site, nettoyez les identifiants, empaquetez des profils distribuables et vérifiez la compatibilité de l’installateur.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,deaae538d4210eeff4f03093a4fcfcc9
+"Demo Mode","Mode démo",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,943bfde19aa3b18b6cdb713ed55fcd2e
+"Refresh Audit","Actualiser l’audit",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c80d90635b51cf87494b8cf9a04f96c1
+Confirm,Confirmer,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,70d9be9b139893aa6c69b5e77e614311
+"CLI Equivalent","Équivalent CLI",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,333931486c6c0624729207e94ff9c015
+"Browse, inspect, verify, download, or refresh existing exported site profiles.","Parcourez, inspectez, vérifiez, téléchargez ou actualisez les profils de site exportés existants.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3101482301275be3887ce542fa7cbd98
+"Configure profile identity, scope, module packaging, secret scrubbing, and post-install tasks.","Configurez l’identité du profil, le périmètre, le packaging des modules, le nettoyage des secrets et les tâches post-installation.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1eb1d2803e729c3525deab96bdaec0e2
+"Apply built-in or saved JSON presets and automate exports from the CLI.","Appliquez des préréglages intégrés ou JSON enregistrés et automatisez les exports via la CLI.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4f7e42f854aa7c72577792fe3be6f3cd
+"Superuser only","Superuser uniquement",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e11cdc43fc54557cc72cc21a80174a35
+"Read-only access: profile exports, downloads, and deletions are restricted.","Accès en lecture seule : les exports, téléchargements et suppressions sont restreints.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,54a976d71ee78e40e83587716b39e1c3
+"Exported Profiles","Profils exportés",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,186264c936b07033c80ddb674cdb78d6
+"Storage Footprint","Espace occupé",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ba2a49812fa7677f0f8ec69eb59eb072
+"Verified Clean","Vérifiés propres",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,19bea5bac3ce857921c1314d460743e9
+"Saved Presets","Préréglages enregistrés",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ae0b75f363db74bfaddc8ef2fd6a0548
+"No Exported Profiles Yet","Aucun profil exporté pour le moment",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1fb95b9e3ea1a9e17ce44c72dcd0f5b6
+"Launch the Export Workbench to audit your site, scrub secrets, and create an installable ProcessWire profile.","Ouvrez l’Atelier d’export pour auditer votre site, nettoyer les secrets et créer un profil ProcessWire installable.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,65da0ba1d37f31645dde665be6d0a56c
+"Open Export Workbench","Ouvrir l’Atelier d’export",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,721435ad6b6d237e88485fefd255f84d
+"Exported Site Profiles","Profils de site exportés",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,746e73005b1bbaeacab3abb89e02fe4f
+"Stored under site/assets/backups/export-profile/ with SHA-256 checksums and verification manifests.","Stockés sous site/assets/backups/export-profile/ avec empreintes SHA-256 et manifestes de vérification.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,36884a98ac15c37f56fe0c5a52d1324a
+Profile,Profil,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,cce99c598cfdb9773ab041d54c3d973a
+Outputs,Sorties,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,bf3324c66080c0b764136797d841a2bc
+Size,Taille,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6f6cb72d544962fa333e2e34ce64f719
+Verification,Vérification,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,52b8ffce119fe77b28034f2fdd35eb5f
+Updated,"Mis à jour",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ff0a3b7f3daef040faf89a88fdac01b7
+Actions,Actions,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,06df33001c1d7187fdd81ea1f5b277aa
+"Installer Preview","Aperçu installateur",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,627eb0d7238724b245b9c12da4864b73
+"Quick Update","Mise à jour rapide",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a329838062ca8eb040ffbb7acf3b404b
+Verify,Vérifier,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5a750f86ef41f22f852c43351e3ff383
+"Download ZIP","Télécharger ZIP",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,9b73fd4d710e72a212bfc7dbe5692405
+Delete,Supprimer,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f2a6c498fb90ee345d997f888fce3b18
+"Delete Exported Profile ""{name}""","Supprimer le profil exporté « {name} »",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,df2a74d2e175e9a41d0a107cd2106493
+"Permanently remove the directory, ZIP archive, and metadata files for site-{name}.","Supprimer définitivement le répertoire, l’archive ZIP et les métadonnées pour site-{name}.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c49576910e1e9348cc47d0161b38db29
+"Re-export Profile ""{name}""","Ré-exporter le profil « {name} »",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ec49dc57779f9b9ae7b44674b440164b
+"Rebuild site-{name} using its stored export plan and latest database/asset state.","Reconstruire site-{name} à l’aide de son plan d’export enregistré et du dernier état de la base/des fichiers.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,9419f9b275093c3ee8f69f5ae8b1966a
+Verified,Vérifié,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3f68e67dc6c397aaa9d1c24c356f754f
+Warnings,Avertissements,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e17fdb615452f440c793b5ddad90dd5e
+Failed,Échoué,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,d7c8c85bf79bbe1b7188497c32c3b0ca
+Unverified,"Non vérifié",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,d5ca088299d5908ca359f17692071761
+Slim,Allégé,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2a1484570165f03c13ef52158728f008
+"Full Source","Sources complètes",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,449f273bdca660bc1e5166ba746e1775
+"Contains Users","Contient des utilisateurs",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a5db08cc6f2a8a5fac13ffe1853479a7
+"Secrets Unscrubbed","Secrets non nettoyés",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4736a55207c8d036bb7003c0a2f37213
+"Installer & Verification Preview","Aperçu installateur & vérification",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,9e32d3fa0ff9693f84e74302d16314b9
+"ProcessWire 3.x Installer Card & SHA-256 Digest","Carte d’installation ProcessWire 3.x & empreinte SHA-256",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,228bf643c447acfee1f64be8ec8a6e7d
+"How This Profile Appears During ProcessWire Installation","Apparence de ce profil lors de l’installation de ProcessWire",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c6fd5049473ee71da931e77e43bad6d7
+"SHA-256 Integrity Checksums","Sommes de contrôle SHA-256",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,b07c2d5cef274080e691dd49da4e5d4e
+"No installer screenshot attached","Aucune capture d’écran jointe",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1ed69a6ed5b8e998e0173661eb7f8b88
+"Edit in Workbench","Modifier dans l’Atelier",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,83d7c1a36d4ea9d829e9154a9b2e375a
+"Load Preset Recipe","Charger une recette",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,07e14450ce3f693c0509801530442763
+"Apply Preset","Appliquer le préréglage",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,124235e08526fd84d4e6d5dc8da0feeb
+"Save as Preset","Enregistrer comme préréglage",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fd0cd2b1c85ba476dfc8a0258f0a682e
+"Preset slug (e.g. agency-starter)","Identifiant du préréglage (ex. agence-starter)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ba532c5aa4da7066bc88cc20c73f27d8
+"Display title","Titre affiché",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,9e3b95d7c76b34fc36feceba25606caf
+"1. Identity & Installer Preview","1. Identité & aperçu installateur",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2c06daa22ee8a8dae53fb52048de2fcf
+"2. Site Scope & Exclusions","2. Périmètre & exclusions",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a069be84ef6a34a5bec618516ff35d5a
+"3. Modules & Packaging","3. Modules & empaquetage",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5f0ab22fe663f90395ef52a73fc53118
+"4. Database & Secret Scrubber","4. Base de données & nettoyage des secrets",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3a69923aa9c6902950cc72ee7b717006
+"5. Config Diff & finish.php","5. Diff de configuration & finish.php",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e6fe65a76ded6283af46b8ff918bd4c8
+"Profile Slug","Identifiant du profil",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,90b1839cb6eb137376dde98855cf6a79
+"Output directory: {dir}","Répertoire de sortie : {dir}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0791a9a0f341993b210dc5534915c077
+"Profile Title","Titre du profil",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c470a2872534028c290df2f2be0ddd1e
+Summary,Résumé,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,290612199861c31d1036b185b4e69b75
+Version,Version,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,34b6cd75171affba6957e308dcbd92be
+"Output Target","Cible de sortie",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c39a681a57cf19909ce533934ecd9acf
+"Directory + ZIP Archive","Répertoire + Archive ZIP",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,471aad4e226d4034ce5633abed744296
+"Server Directory Only","Répertoire serveur uniquement",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,b94da3bc5bbc982402794466a0f9b480
+"ZIP Archive Only","Archive ZIP uniquement",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c7011d464b6006bd3ccdb82f0e56cca0
+"Installer Screenshot (Optional)","Capture d’écran (Optionnel)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e71fe71176e46700afe1efa16ccfb312
+"PNG, JPG, WEBP or GIF up to 5 MB. Recommended >= 760px wide.","PNG, JPG, WEBP ou GIF jusqu’à 5 Mo. Largeur recommandée >= 760px.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,61bec9bc6442f96076967481320ee6ac
+"Choose Screenshot","Choisir une capture",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4351e5e8d96629f078be8330607a30b1
+Uploading...,Téléversement...,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f2870421907fa4e9e9c6fbe349234ecf
+"Screenshot upload failed.","Échec du téléversement de la capture d'écran.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f37224807587bdbe95a37a953495e312
+Remove,Retirer,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1063e38cb53d94d386f21227fcd84717
+"Failed to initialize export job.","Échec de l'initialisation de la tâche d'exportation.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,57e5e47b70f80b51ca75e14485f3a70a
+"Export step failed.","L'étape d'exportation a échoué.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,df0c1968014cf9a251434cf748c7ba2c
+"Export did not complete within the chunk step limit.","L’export ne s’est pas terminé dans la limite d’étapes par lot.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f05c3c4a37edcfc40a9856163799b15f
+"Export failed.","L'exportation a échoué.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,77ee72cd93321c40eea399ed13281141
+"Export execution failed.","L'exécution de l'exportation a échoué.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,dfda7603b3ffe5053fd30da750ef3c2e
+Directory,Répertoire,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e73cda510e8bb947f7e61089e5581494
+Files,Fichiers,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,91f3a2c0e4424c87689525da44c4db11
+Include,Inclure,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f4d72a64acd8929c0cc9ed96a7a336cc
+Module,Module,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e55f75a29310d7b60f7ac1d390c8ae42
+Mode,Mode,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,650be61892bf690026089544abbd9d26
+Uninstalled,"Non installé",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,b78846123fdd78d5ab62451b855194e3
+Location,Emplacement,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ce5bf551379459c1c61d2a204061c455
+Key,Clé,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,897356954c2cd3d41b221e3f24f99bba
+"Masked Value","Valeur masquée",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0b0ddd7bd087deb532e081161870357c
+Table,Table,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,51c45b795d5d18a3e4e0c37e8b20a141
+Category,Catégorie,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3adbdb3ac060038aa0e6e6c138ef9873
+Rows,Lignes,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,530f488f7a9800411efc6926ab189708
+Policy,Politique,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,51359e8b51c63b87d50cb1bab73380e2
+Property,Propriété,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5ad234cb2cde4266195252a23ca7d84e
+Value,Valeur,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,689202409e48743b914713f96d93947c
+Export,Exporter,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0095a9fa74d1713e43e370a7d7846224
+"Include site/{path}/","Inclure site/{path}/",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6abef1bb696d9c3b13335f4efd54ddb0
+"Include {file}","Inclure {file}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,358210d1dce3024ff7147f4eaace9efe
+"Source mode for {module}","Mode source pour {module}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a7bff3d41ba210d1e9219d5126091440
+"Include module {module}","Inclure le module {module}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,176cafa3f2b36fd43f94bbb543cf6c9a
+"Keep raw secret {key}","Conserver le secret brut {key}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,105c70be4bd5eec48244b4d28ccc312a
+"Policy for table {table}","Politique pour la table {table}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5693a68172ea54dea3343da17237919e
+"Include $config->{property}","Inclure $config->{property}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,cde63c6ed0a84bab55cfe08935cc4eb3
+"Production Slim Packaging (omit tests, uncompiled TS/CSS, and dev configs; preserve vendor/ & dist/)","Empaquetage Production Slim (exclure tests, TS/CSS non compilés et configs dev ; conserver vendor/ & dist/)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e5b07c7708dacb1c8c33d00980552b11
+"Generate clean config-dev.php.example template","Générer un modèle propre config-dev.php.example",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,002e2ce2ecd5b37954115ddc8ea439c6
+"Generate composer-requirements.json dependency summary","Générer le résumé des dépendances composer-requirements.json",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c2bd0c3412086b4f4d8d34704e36d0ed
+"Prune orphan asset directories (missing pages and unreferenced UUID media)","Élaguer les répertoires médias orphelins (pages manquantes et médias UUID non référencés)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,60854222798be04991ce3da36ed1836d
+"Custom Glob Exclusions (relative to site/)","Exclusions Glob personnalisées (relatives à site/)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c0983a82dac9096986bfc7d5c8d9caf9
+"Dev Junk Excluded: -{size} ({files} items)","Fichiers de dev exclus : -{size} ({files} éléments)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,34c5eb7a63ad987275e6517f55c69a2f
+"Site Directories","Répertoires du site",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e8f2f7ef62dde911d650ce26fbc2d272
+"Root Status & Bootstrap Files","Fichiers d’état et d’amorçage racine",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,dbae868c558f6af89f87b454b1789843
+"Installed & Site Modules","Modules installés & du site",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,8ef598f898ab26e9548c68902d879c6e
+Full,Complet,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,bbd47109890259c0127154db1af26c75
+"Preserve modern InnoDB + utf8mb4 engine & charset (recommended)","Conserver le moteur moderne InnoDB + utf8mb4 (recommandé)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5c90996f6edbb891b9e75e227c1e9814
+"Apply module contributor row filters (exclude runtime logs, sessions, and submissions)","Appliquer les filtres de lignes des modules (exclure journaux, sessions et soumissions)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,b07247896c08ea3d693adfdf20843590
+"Automatically scrub detected API keys, passwords, and tokens from install.sql","Nettoyer automatiquement les clés API, mots de passe et jetons détectés dans install.sql",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2ab2a5e232dbbd5ffce5b785330c7080
+"Access Control & Users","Contrôle d’accès & utilisateurs",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,28b897330e0fc205bbd3ac758309e68c
+"Include Permissions","Inclure les permissions",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2f869bbf4f3e7244e696ba8c58ca91ba
+"Include Roles","Inclure les rôles",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,db6e01d1550122b44e3cc1bd7f523019
+"Include Users & Passwords (Superuser only)","Inclure utilisateurs & mots de passe (Superuser uniquement)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,7a28805454bed59f87cce6af66afdffb
+"Database Table Policies","Politiques des tables de base de données",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5b0c7a874910f009e395d11d156d5019
+Core,Noyau,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,83168e6cb289d732cc78427b51f93153
+Field,Champ,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6f16a5f8ff5d75ab84c018adacdfcbb7
+Operational,Opérationnel,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,431accab7897f05b0424e002ca30391d
+"Test Artifact","Artefact de test",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1b38746ceebda3fdc01484c6fbc52c74
+"Schema + Data","Schéma + Données",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,58273984bb48d77dd99b8844236b3244
+"Schema Only","Schéma uniquement",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1b85fb8bb4bf7443e5db65ad18bb180e
+Exclude,Exclure,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,843f2812f595e7ec7c5036e89fde02d6
+"Detected Secrets & Credentials","Secrets & identifiants détectés",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,05b99fffb4a8a30e608f55619120595d
+"No exposed secrets detected across config, modules, or contributor records.","Aucun secret exposé détecté dans la configuration, les modules ou les enregistrements.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0e91f2abdf3149f8b65f68bc0816e419
+"Keep raw value","Conserver la valeur brute",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fdce1b17df19682dcffafebbf6b35e74
+"Unique site/config.php Properties","Propriétés spécifiques de site/config.php",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,454a0bf7f37ff1de24e39bf53a4080dd
+"No custom differences detected between site/config.php and wire/config.php.","Aucune différence personnalisée détectée entre site/config.php et wire/config.php.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,21687db6cc18593f13bf843844937d99
+Masked,Masqué,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6864311f985d160ad4bd46a9fbe4a4d4
+"Post-Install finish.php Tasks","Tâches post-installation finish.php",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0f07930671916457a13956506a899378
+"Clear exported WireCache entries on install","Vider les entrées WireCache exportées à l’installation",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,af24e1aeee37283619d09210b3bfb66a
+"Refresh ProcessWire module cache on install","Actualiser le cache des modules ProcessWire à l’installation",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a5355a092c3fd3771e3d37ab2809a48c
+"Custom PHP Post-Install Snippet (Superuser only)","Extrait PHP post-installation personnalisé (Superuser uniquement)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,dcedb48f1f404d012d2cead32c355260
+"Pre-flight Summary","Résumé pré-vol",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,499a5b890518d22921fcef3f25dc7bf5
+"Estimated Files Payload","Taille estimée des fichiers",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,79203214c3081011d9cfaef40a8cb730
+"Dev Junk Stripped","Fichiers de dev retirés",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c1d1f38cb3a1b047bdfb10a222814cc0
+"Database Tables","Tables de base de données",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,eb9876035da6b330ab9b83a768f24fc0
+"Secret Hygiene","Hygiène des secrets",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ed50081242a974c4b5ff67a008b5f55d
+"{count} scrubbed","{count} nettoyé(s)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,34133c0022c722fb76c5a4def5173236
+"{count} kept raw","{count} conservé(s) brut(s)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1567706bd8ee01def52adad69edb8d26
+"Pre-flight Notices","Avis pré-vol",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,425665c577c07ebf2d46120e243edcfa
+"Build & Verify Profile","Construire & vérifier le profil",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,40461081ac4726b5def3808737939004
+"Queue Background Export","Mettre en file d’attente",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a82b129a25311abae92921cc3aebaeb4
+"Exporting ({percent}%)...","Export en cours ({percent}%)...",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,9b2fa794a73152dbc3d30235ff9763ca
+"Export Pipeline Progress","Progression du pipeline d’export",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,d4c3a3b256b82afc632b4b253cf97b09
+"Pre-flight & Metadata","Pré-vol & métadonnées",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fff53678f1be8872fb6dea7482e4ae74
+"Config & Manifests","Configuration & manifestes",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,b3963a3d6d4b4017d6411e607ad67990
+"Database & Secret Scrubbing","Base de données & nettoyage des secrets",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,900eed16c2d370c1904a795cee8d1068
+"Site Files & Orphan Pruning","Fichiers du site & élagage orphelins",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,dfe0b9bdc53dce1211090ff7410ea8c7
+"Post-Install Script","Script post-installation",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0465b03ecf02648c34955b6c86fed3d8
+"Archive & Verification Doctor","Archive & vérificateur d’intégrité",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a7fdb6350f7b3dec2bd42e93f68589d5
+"Reusable recipes stored in site/profiles/*.json for deterministic admin exports and CI/CD pipelines.","Recettes réutilisables stockées dans site/profiles/*.json pour des exports déterministes et pipelines CI/CD.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,682fa83c0899d838c870cd925de84fe3
+Built-in,Intégré,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f09090e6eca8bb5cc1a878687719625a
+"Saved JSON","JSON enregistré",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,253d769f65a9090545d22722c87d993d
+Scrub,Nettoyer,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,bbc05f17a03eabe415ffff378c766c26
+"Open in Workbench","Ouvrir dans l’Atelier",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1ca5bcb5c7cab7ee6fcd65d56291b538
+"Delete Preset","Supprimer le préréglage",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4f311ac1450fd0d1fbc3aa2e8df2d400
+"Delete Preset ""{name}""","Supprimer le préréglage « {name} »",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3904ac81acad00e9b3ad183a163b7964
+"Remove site/profiles/{name}.json from disk.","Supprimer site/profiles/{name}.json du disque.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,7c3fdc3ea87d5a95d6259abba8c6e6a5
+"ProcessWire Console Commands","Commandes ProcessWire Console",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a2fb63f17dc9edf7a254671ee71a9e53
+"1. Pre-flight Audit","1. Audit préalable",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4d26ce3a6ac05e5a25e0e1ef8e3af5d2
+"2. Export Profile","2. Exporter le profil",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0e7b22f2dbc7877c6f919a394978c6a2
+"3. Verify Integrity & Secrets","3. Vérifier l'intégrité et les secrets",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0e483230b2a02ec1f64433de8f9f7053
+"4. List Profiles & Presets","4. Lister les profils et modèles",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,76302309756a9ca386bae6e95954d722
+"Operation Completed","Opération terminée",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,27cbafe158ea109e73ade765bdd8043e
+"Operation Failed","Échec de l’opération",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,b6ff618c5690837d2326f81cd2c20932
+"Invalid or missing CSRF token. Please refresh and try again.","Jeton CSRF invalide ou manquant. Veuillez actualiser et réessayer.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,18adb91549b4b3324012ffd074ee2a78
+"Profile mutations are disabled in demo mode.","Les modifications de profil sont désactivées en mode démo.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,20d4eb762898578d2fb9c116a7717538
+"You do not have permission to delete exported profiles.","Vous n’avez pas la permission de supprimer les profils exportés.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,44b622b530eddc37a59b9ae5bcd7c081
+"Profile could not be deleted or was not found.","Le profil n’a pas pu être supprimé ou est introuvable.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,330b0f7464b8939544165697dd8bfe97
+"Deleted profile site-%s.","Profil site-%s supprimé.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,298f3b1bef87a4d864a8bc648edb23b4
+"You do not have permission to run export actions.","Vous n’avez pas la permission d’exécuter des actions d’export.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,892c532caaa89941787d3b36672341b6
+"Exported profile not found.","Profil exporté introuvable.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,680455e86c3592d704c403bf285faa84
+"Profile site-%s passed all verification checks.","Le profil site-%s a réussi toutes les vérifications.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c6ab2a6c33e92dcfa00b9b55b1b0eec8
+"Profile site-%s verification reported issues.","La vérification du profil site-%s a signalé des problèmes.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c197082c4ea3e39cb1e76c52685b8094
+"No saved export plan found for this profile.","Aucun plan d’export enregistré trouvé pour ce profil.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e345d3efdca300efd9633278260938d9
+"Updated site-%s successfully.","site-%s mis à jour avec succès.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,41d952c857a73e11518a033c1bce4465
+"Profile update failed.","Échec de la mise à jour du profil.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6f1e7e6d666ebbbee3ccea88889dbb36
+"Saved preset ""%s"" to site/profiles/%s.json.","Préréglage « %s » enregistré dans site/profiles/%s.json.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4ee75757abfda49365c5b5aeecedbfdf
+"Deleted preset ""%s"".","Préréglage « %s » supprimé.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,96d46476acaf23d15b7e63bb6942dc27
+"Preset file could not be deleted (built-in presets cannot be deleted).","Impossible de supprimer le fichier de préréglage (les préréglages intégrés sont protégés).",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5c73190cf98e74774a950abda8fefc20
+"Unknown action requested.","Action demandée inconnue.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,371c6879002f6a2c9c0ce14144a06265
+"Superuser access is required to export user accounts and password hashes.","Un accès Superuser est requis pour exporter les comptes utilisateurs et mots de passe.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c112a6d2551d00a4c023d98912deef5d
+"Superuser access is required to disable or bypass secret scrubbing.","Un accès Superuser est requis pour désactiver ou contourner le nettoyage des secrets.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,39a2de833bf6ab15c51d353ebfedde84
+"Superuser access is required to include custom PHP code in install/finish.php.","Un accès Superuser est requis pour inclure du code PHP personnalisé dans install/finish.php.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,356aeb3d474f1541c4a6e6c474bcf10d
+"Audit, scrub credentials, package, and verify installable ProcessWire site profiles.","Auditez, nettoyez les identifiants, empaquetez et vérifiez des profils ProcessWire installables.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,405f949154ade8e97a7bdaa7c243b559
+System,Système,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a45da96d0bf6575970f2d27af22be28a
+Profiles,Profils,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,d0f25115288c15321ecf672f0d6a83ea
+"Site Profile Exporter","Exportateur de profils de site",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,13d9f40d73b633d7d3697807c880fc6f
+"Installable site profile packages and export presets","Paquets de profils installables et préréglages d’export",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5b72549689fd09594d8d8c897e85a96d
+"Latest: %s","Dernier : %s",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2869335fc2b7a7005be2bb4bd7b6c943
+"Ready for Export","Prêt pour l’export",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,16c570bdfbbb00751b95d495fde08049
+"%d preset(s)","%d préréglage(s)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2fe2285bee49f10f64a0a21d9c21320d
+Presets,Préréglages,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,eb81441fe20963ff9e8e69c5b32fc625
+"Open Workbench","Ouvrir l’Atelier",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,48e0b3e4ff9aff224000aff6909eabe0
+"Request payload exceeds maximum element limit (%d).","La charge utile de la requête dépasse la limite maximale d’éléments (%d).",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,8a0775f543538a2abbf115bd297a0526
+"JSON request body exceeds maximum size limit (%d bytes).","Le corps JSON de la requête dépasse la taille maximale (%d octets).",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fcd1ed69a6e783da791562e3abac5a7f
+"Malformed JSON request body.","Corps JSON de requête invalide.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,36dc5bdcb7ccd28e0222e20f7ea7d8ee
+"Profile name must be 2–63 lowercase alphanumeric characters or hyphens.","Le nom du profil doit contenir 2 à 63 caractères alphanumériques minuscules ou tirets.",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,6854f69e7ef75638ad85c493adc294e7
+"Target must be directory, zip, or both.","La cible doit être directory, zip ou both.",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,8fa23f3e20d3583e9b8ad321c1000fbf
+"Packaging mode must be slim or full.","Le mode d’empaquetage doit être slim ou full.",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,11699bf32f805de129c0995e49fa4f19
+"Custom exclusion pattern contains invalid null byte.","Le motif d’exclusion personnalisé contient un octet nul invalide.",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,c4e314bd2238ee2eb127c26f8917e290
+"Too many custom exclusion patterns (maximum %d allowed).","Trop de motifs d’exclusion personnalisés (maximum %d autorisés).",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,f3be22d92543d4c4ce8b251d1abd31ed
+"Custom exclusion pattern exceeds %d-character limit.","Le motif d’exclusion personnalisé dépasse la limite de %d caractères.",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,4ba6bb2f61ea17ddeddb118c8ff5795e
+"Background queue execution requires trk/processwire-console.","L’exécution en file d’attente en arrière-plan nécessite trk/processwire-console.",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,0e9f3028a9f2d3684fc294c5d7fc62a2
+"Export job queued (#%d) for %s.","Tâche d’export (#%d) mise en file d’attente pour %s.",,site/modules/ProcessReactExportProfile/src/ExportProfileRuntime.php,96c39820d0b2c73ce64ac1822153f7fb
+"Invalid preset slug. Use lowercase alphanumeric characters and hyphens.","Slug de préréglage invalide. Utilisez des caractères alphanumériques minuscules et des tirets.",,site/modules/ProcessReactExportProfile/src/Storage/PresetStore.php,cf078eb736c55f1cd6b03d028659994b
+"Built-in preset slugs cannot be overwritten. Choose a custom slug.","Les slugs de préréglages intégrés ne peuvent pas être écrasés. Choisissez un slug personnalisé.",,site/modules/ProcessReactExportProfile/src/Storage/PresetStore.php,a044badfd38746ee1de3a893d55483c9
+"Unable to create site/profiles directory.","Impossible de créer le répertoire site/profiles.",,site/modules/ProcessReactExportProfile/src/Storage/PresetStore.php,2460bd4e6facb1d9dabd7e8e71278163
+"Invalid site/profiles directory path.","Chemin du répertoire site/profiles invalide.",,site/modules/ProcessReactExportProfile/src/Storage/PresetStore.php,5d97ae1bc5ac94ec26310e0b0a34ffbb
+"Target preset path cannot be a symlink.","Le chemin du préréglage cible ne peut pas être un lien symbolique.",,site/modules/ProcessReactExportProfile/src/Storage/PresetStore.php,1f5b88e5620aa21469ab0d37bdd088b1
+"Failed to write preset file.","Échec de l’écriture du fichier de préréglage.",,site/modules/ProcessReactExportProfile/src/Storage/PresetStore.php,04356ea32c430894982de8dc8e9e3b87
