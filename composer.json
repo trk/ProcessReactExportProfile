@@ -1,0 +1,60 @@
+{
+	"name": "trk/processwire-react-export-profile",
+	"description": "Modern ProcessWire site profile exporter with React + Inertia UI, secret scrubbing, reusable presets, verification doctor, and CLI automation.",
+	"type": "pw-module",
+	"license": "MIT",
+	"keywords": [
+		"processwire",
+		"export",
+		"profile",
+		"site-profile",
+		"backup",
+		"inertia",
+		"react",
+		"tailwindcss",
+		"cli",
+		"module"
+	],
+	"homepage": "https://github.com/trk/ProcessReactExportProfile",
+	"authors": [
+		{
+			"name": "Iskender TOTOGLU",
+			"email": "iskender@totoglu.com",
+			"homepage": "https://totoglu.com/"
+		}
+	],
+	"require": {
+		"php": ">=8.4",
+		"trk/processwire-inertia": "^1.0",
+		"trk/processwire-react": "^0.3 || ^1.0"
+	},
+	"suggest": {
+		"trk/processwire-console": "Optional (^0.2). Enables CLI commands (profile:audit, profile:export, profile:verify, profile:list) and optional background queue exports."
+	},
+	"autoload": {
+		"psr-4": {
+			"Totoglu\\ProcessReactExportProfile\\": "src/",
+			"Totoglu\\ProcessReactExportProfile\\Commands\\": "commands/",
+			"Totoglu\\ProcessReactExportProfile\\Queue\\": "queue/"
+		}
+	},
+	"extra": {
+		"processwire-console": {
+			"commands": [
+				"Totoglu\\ProcessReactExportProfile\\Commands\\ProfileAuditCommand",
+				"Totoglu\\ProcessReactExportProfile\\Commands\\ProfileExportCommand",
+				"Totoglu\\ProcessReactExportProfile\\Commands\\ProfileVerifyCommand",
+				"Totoglu\\ProcessReactExportProfile\\Commands\\ProfileListCommand"
+			]
+		}
+	},
+	"config": {
+		"process-timeout": 0,
+		"sort-packages": true,
+		"allow-plugins": {
+			"hari/pw-module": true
+		}
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true
+}
