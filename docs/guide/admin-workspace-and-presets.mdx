@@ -1,0 +1,67 @@
+---
+title: Admin Workspace & Presets
+description: Tour Profiles Library, Export Workbench, and Presets & CLI inside Setup -> Export Site Profile, including the 3 built-in recipes (public-starter, client-handoff, internal-clone).
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Setup -> Export Site Profile** (`{admin}/setup/react-export-profile/`) is divided into three clean React/Inertia screens.
+
+## 1. Profiles Library (`./`)
+
+<Screenshot
+  lightSrc="/images/react-export-profile/export-profiles-light.png"
+  darkSrc="/images/react-export-profile/export-profiles-dark.png"
+  alt="Setup Export Site Profile Profiles Library displaying exported profile counts, storage footprint, verification ratio, and saved preset counts"
+  caption="Profiles Library lists exported site profiles, storage footprint, verification status, and quick actions to verify, download, or delete."
+/>
+
+Monitor total exported profiles, total storage footprint, verified-clean counts, and saved presets. Refresh the cached pre-flight audit (`Refresh Audit`) or jump directly into **Export Workbench**.
+
+## 2. Export Workbench (`./builder/`)
+
+<Screenshot
+  lightSrc="/images/react-export-profile/export-builder-light.png"
+  darkSrc="/images/react-export-profile/export-builder-dark.png"
+  alt="Export Workbench showing Identity and Installer Preview step, Output Target selector, installer screenshot uploader, and live Pre-flight Summary sidebar with 18 scrubbed secrets"
+  caption="Export Workbench pairs a 4-section configuration form with a live Pre-flight Summary sidebar showing payload size, stripped dev junk, table count, and scrubbed secret notices."
+/>
+
+Configure every aspect of your `ExportPlan` across four guided tabs:
+
+1. **Identity & Installer Preview:** Profile slug (`site-{slug}`), title, summary, version, output target (`Directory + ZIP Archive`, `Server Directory Only`, `ZIP Archive Only`), and optional installer screenshot upload (PNG/JPG/WEBP/GIF up to 5 MB).
+2. **Site Scope & Exclusions:** Control orphan asset directory pruning, dev file stripping, and custom path exclusions.
+3. **Modules & Packaging:** Choose between **Slim** (production assets only) or **Full Source** module packaging.
+4. **Database & Security:** Review contributor table policies (`full` vs. `schema-only`), user/role inclusion, secret scrubbing, and post-install finish script options.
+
+## 3. Presets & CLI (`./presets/`)
+
+<Screenshot
+  lightSrc="/images/react-export-profile/export-presets-light.png"
+  darkSrc="/images/react-export-profile/export-presets-dark.png"
+  alt="Presets and CLI screen displaying Public Starter, Client Handoff, and Internal Clone built-in recipes alongside copyable ProcessWire Console commands"
+  caption="Presets & CLI surfaces the three built-in recipes, custom site/profiles/*.json presets, and copy-ready CLI commands."
+/>
+
+### Built-In Presets (`PresetStore::BUILT_IN_SLUGS`)
+
+| Preset Slug | Output Target | Module Packaging | Secret Scrubbing | Best For |
+| --- | --- | --- | --- | --- |
+| `public-starter` | Directory + ZIP (`both`) | `Slim` | Enabled (`Scrub`) | Publishing reusable starter kits or open templates |
+| `client-handoff` | ZIP Archive (`zip`) | `Full Source` | Enabled (`Scrub`) | Delivering sanitized client builds with roles & permissions |
+| `internal-clone` | Server Directory (`directory`) | `Full Source` | Enabled (`Scrub`) | Fast staging/local cloning inside your team |
+
+Save any customized workbench configuration as a reusable JSON preset in `site/profiles/*.json` via **Save as Preset** and reference it later with `profile:export --preset=<slug>`.
+
+<Aside type="tip" title="Copy-Ready CLI Equivalents">
+  Every preset card in **Presets & CLI** includes a one-click **Copy** button for its exact `php vendor/bin/wire profile:export` command so team members and CI pipelines produce identical profiles.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Export Engine, Secrets & Verification', href: '/react-export-profile/export-engine-secrets-and-verification/', description: 'Understand how SecretScanner, ConfigCompiler, DatabaseExporter, and ProfileVerifier work.' },
+    { title: 'Contributors & Extensibility', href: '/react-export-profile/contributors-and-extensibility/', description: 'Register custom module rules via ProfileContributorInterface.' },
+  ]}
+/>

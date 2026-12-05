@@ -1,0 +1,73 @@
+---
+title: 5-Minute Quickstart
+description: Audit your site, export a scrubbed client-handoff profile via the Export Workbench or CLI, and verify zero leaked secrets in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart exports a sanitized **Aegean Voyages** (`aegeanvoyages.example`) starter profile following `site/modules/ProcessReactExportProfile/examples/real-world/ci-export-and-verify.sh`.
+
+## Export & Verify a Site Profile
+
+<Steps>
+1. **Run a Pre-Flight Audit:**
+
+   Inspect database tables, detected secrets, and contributor rules before exporting:
+
+   ```bash
+   php vendor/bin/wire profile:audit --json
+   ```
+
+2. **Export Using the Built-In `client-handoff` Preset:**
+
+   ```bash
+   php vendor/bin/wire profile:export \
+     --preset=client-handoff \
+     --target=aegean-voyages-handoff \
+     --title="Aegean Voyages Starter" \
+     --summary="Sanitized Aegean yacht charter starter profile" \
+     --force \
+     --json
+   ```
+
+   Add `--dry-run` to preview the resolved `ExportPlan` without writing files, or `--queue` to dispatch the build asynchronously via `ExportProfileQueue`.
+
+3. **Verify Profile Integrity & Secret Hygiene:**
+
+   ```bash
+   php vendor/bin/wire profile:verify aegean-voyages-handoff --json
+   ```
+
+   `ProfileVerifier` confirms required installer files exist and scans the exported directory and ZIP archive for any leaked secret literals. Expected JSON output:
+
+   ```json
+   {
+     "ok": true,
+     "slug": "aegean-voyages-handoff",
+     "directoryVerified": true,
+     "zipVerified": true,
+     "secretLeaksFound": 0,
+     "missingRequiredFiles": []
+   }
+   ```
+
+4. **List & Download Exported Profiles:**
+
+   ```bash
+   php vendor/bin/wire profile:list --json
+   ```
+
+   Or open **Setup -> Export Site Profile** to download the verified ZIP archive directly from the **Profiles Library**.
+</Steps>
+
+<Aside type="tip" title="Try the Interactive Workbench">
+  Prefer a visual flow? Open **Setup -> Export Site Profile -> Export Workbench**, choose **Public Starter**, **Client Handoff**, or **Internal Clone**, attach an optional installer screenshot (PNG/JPG/WEBP/GIF up to 5 MB), and watch live step-by-step progress.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Admin Workspace & Presets', href: '/react-export-profile/admin-workspace-and-presets/', description: 'Visual tour of Profiles Library, Export Workbench, and Presets & CLI.' },
+    { title: 'Permissions & Security', href: '/react-export-profile/permissions-and-security/', description: 'Review the 4 RBAC permissions, secret scrubbing, and audit logging.' },
+  ]}
+/>

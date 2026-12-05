@@ -1,0 +1,30 @@
+---
+title: Why ProcessReactExportProfile?
+description: Compare ProcessReactExportProfile against legacy site profile exporters and manual database/file ZIP scripts.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Exporting a modern ProcessWire site with multiple modules, `Entries` tables, AI/payment credentials, and gigabytes of `site/assets/files/` is risky with legacy single-request exporters: PHP times out mid-ZIP, dev artifacts bloat the archive, and API keys leak into `install.sql` or `config.php`.
+
+## ProcessReactExportProfile vs. Legacy Export Workflows
+
+| Capability | Manual ZIP + SQL Dump | `ProcessReactExportProfile` |
+| --- | --- | --- |
+| Secret & credential safety | Easy to leak SMTP passwords, AI keys, or webhook secrets | `SecretScanner` + `ConfigCompiler` + `ProfileVerifier` scrub and post-verify every exported artifact |
+| Large site timeouts | Single HTTP request crashes on 1+ GB assets | Resumable 6-step `ChunkedExportRunner` (`./chunk/`) + background `ExportProfileQueue` |
+| Module table awareness | Dumps audit logs, delivery queues, and sessions blindly | `ProfileContributorInterface` lets modules mark telemetry tables `schema-only` and declare secret keys |
+| Reproducible handoffs | Ad-hoc checkbox clicks each time | Versioned `site/profiles/*.json` presets (`public-starter`, `client-handoff`, `internal-clone`) + CLI automation |
+| Granular access control | Superuser all-or-nothing | 4 RBAC permissions (`view`, `run`, `download`, `delete`) + host path redaction + `react-export-profile-audit` log |
+
+<Aside type="note" title="Built-In Security Audit Before Export">
+  Every workbench launch runs `PreflightAuditor`, surfacing detected secret values, orphan asset directories, and contributor table policies before a single file is copied.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts', href: '/react-export-profile/core-concepts/', description: 'Understand ExportPlan, ChunkedExportRunner, SecretScanner, and ProfileVerifier.' },
+    { title: 'Installation & Requirements', href: '/react-export-profile/installation/', description: 'Install trk/processwire-react-export-profile and review storage paths.' },
+  ]}
+/>

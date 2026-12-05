@@ -1,0 +1,55 @@
+---
+title: ProcessReactExportProfile for ProcessWire
+description: Site profile exporter with React admin workbench, automated secret scrubbing, reusable presets, 6-step resumable chunked exports, post-export verification, contributor hooks, and CLI automation.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**ProcessReactExportProfile** (`trk/processwire-react-export-profile`) is a security-first site profile exporter for ProcessWire 3 mounted at **Setup -> Export Site Profile**. Audit your site before export, scrub API keys and credentials across config, modules, and database rows, package directory and ZIP profiles via a resumable 6-step chunked runner, and verify zero leaked secrets from the React workbench or CI pipelines.
+
+<Screenshot
+  lightSrc="/images/react-export-profile/export-profiles-light.png"
+  darkSrc="/images/react-export-profile/export-profiles-dark.png"
+  alt="Setup Export Site Profile Profiles Library showing exported profile count, storage footprint, verification summary, and saved preset count"
+  caption="Setup -> Export Site Profile manages exported profiles, storage footprint, verification checks, and reusable export presets."
+/>
+
+## What You Can Build With ProcessReactExportProfile
+
+<CardGrid>
+  <Card title="Automated Secret Scrubbing" icon="padlock">
+    `SecretScanner` and `ConfigCompiler` detect and redact API keys, SMTP passwords, OAuth tokens, and module secrets across `site/config.php`, module JSON, and contributor tables.
+  </Card>
+  <Card title="6-Step Resumable Chunked Runner" icon="rocket">
+    `ChunkedExportRunner` exports large sites without PHP timeouts in the browser, or dispatches asynchronously via `ExportProfileQueue` and `profile:export --queue`.
+  </Card>
+  <Card title="Built-In Presets & CLI Automation" icon="download">
+    Ship deterministic `public-starter`, `client-handoff`, and `internal-clone` recipes stored in `site/profiles/*.json` and automated via `profile:audit`, `profile:export`, `profile:verify`, and `profile:list`.
+  </Card>
+  <Card title="Contributor Hook Ecosystem" icon="puzzle">
+    First-party and custom modules declare their own table policies (`schema-only` vs. full data) and secret keys through `ProfileContributorInterface` and `ProcessReactExportProfile::collectContributors`.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Requires `ext-zip` for ZIP archive packaging. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` Process module mounted at **Setup -> Export Site Profile**. |
+| Required Modules | `Inertia`, `React` | Uses React `AppShell` and `dist/ProcessReactExportProfile.js` / `dist/ExportProfile.css`. |
+| CLI & Queue (optional) | `processwire-console` | Unlocks `profile:audit`, `profile:export`, `profile:list`, `profile:verify`, and `ExportProfileQueue`. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  The contributor hook and CI export/verify shell pipeline in this guide follow the **Aegean Voyages** (`aegeanvoyages.example`) examples in `site/modules/ProcessReactExportProfile/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why ProcessReactExportProfile?', href: '/react-export-profile/why-react-export-profile/', description: 'Compare against legacy manual SQL dumps and unverified ZIP exports.' },
+    { title: 'Core Concepts', href: '/react-export-profile/core-concepts/', description: 'Trace the 6-step chunked export, secret scrubbing, and ProfileVerifier pipeline.' },
+    { title: '5-Minute Quickstart', href: '/react-export-profile/quickstart/', description: 'Audit your site, export a scrubbed client-handoff profile, and verify it clean.' },
+  ]}
+/>

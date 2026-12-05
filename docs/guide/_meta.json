@@ -1,0 +1,40 @@
+{
+  "slug": "react-export-profile",
+  "title": "ProcessReactExportProfile",
+  "version": "1.0.0",
+  "icon": "download",
+  "qualityGate": "v2",
+  "sidebar": [
+    {
+      "label": "Overview",
+      "items": [
+        { "label": "Introduction", "slug": "react-export-profile" },
+        { "label": "Why ProcessReactExportProfile?", "slug": "react-export-profile/why-react-export-profile" },
+        { "label": "Core Concepts", "slug": "react-export-profile/core-concepts" }
+      ]
+    },
+    {
+      "label": "Get Started",
+      "items": [
+        { "label": "Installation & Requirements", "slug": "react-export-profile/installation" },
+        { "label": "5-Minute Quickstart", "slug": "react-export-profile/quickstart" },
+        { "label": "Permissions & Security", "slug": "react-export-profile/permissions-and-security" },
+        { "label": "Upgrading & Uninstalling", "slug": "react-export-profile/uninstalling" }
+      ]
+    },
+    {
+      "label": "Using Export Site Profile",
+      "items": [
+        { "label": "Admin Workspace & Presets", "slug": "react-export-profile/admin-workspace-and-presets" },
+        { "label": "Export Engine, Secrets & Verification", "slug": "react-export-profile/export-engine-secrets-and-verification" },
+        { "label": "Contributors & Extensibility", "slug": "react-export-profile/contributors-and-extensibility" }
+      ]
+    },
+    {
+      "label": "Developers & Operations",
+      "items": [
+        { "label": "PHP API, Hooks & CLI", "slug": "react-export-profile/api-hooks-and-cli" }
+      ]
+    }
+  ]
+}
