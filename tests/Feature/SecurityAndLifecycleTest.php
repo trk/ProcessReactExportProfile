@@ -172,7 +172,7 @@ test('composer.json and getModuleInfo() remain synchronized and ___install/___un
 	$info = require $moduleRoot . '/ProcessReactExportProfile.info.php';
 
 	expect($composer)->not->toHaveKey('version')
-		->and($info['version'] ?? null)->toBe(100)
+		->and($info['version'] ?? null)->toBe(101)
 		->and($composer['require']['trk/processwire-inertia'] ?? null)->toBe('^1.0')
 		->and($composer['require']['trk/processwire-react'] ?? null)->toBe('^0.3 || ^1.0')
 		->and($info['requires'])->toContain('Inertia', 'React>=30');

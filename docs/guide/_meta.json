@@ -1,7 +1,7 @@
 {
   "slug": "react-export-profile",
   "title": "ProcessReactExportProfile",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icon": "download",
   "qualityGate": "v2",
   "sidebar": [
