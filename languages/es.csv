@@ -22,8 +22,10 @@ en,es,description,file,hash
 "Superuser access is required to download profiles containing user accounts or unredacted secrets.","Se requiere acceso de Superuser para descargar perfiles con usuarios o secretos sin ocultar.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fe14035228e25f87e180ce0ba2c98882
 "Access denied.","Acceso denegado.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,652122103181aa2752efaecab300edf0
 "Screenshot not found.","Captura de pantalla no encontrada.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,47e2b3d56fbce3348bdb966d9fda1b25
+Export,Exportar,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0095a9fa74d1713e43e370a7d7846224
 "Profiles Library","Biblioteca de perfiles",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e7b14c9c18d788e308f33278601eca09
-"Export Workbench","Estudio de exportación",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,cd5389b7a192206d439db6416d72e010
+Workbench,"Mesa de trabajo",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,61cb532639c2309fdcadeb5c617a21e5
+Automation,Automatización,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,caea8340e2d186a540518d08602aa065
 "Presets & CLI","Preajustes y CLI",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3b892cf023b301b46ccf6f0094d0ca7c
 "Export Site Profile","Exportar perfil del sitio",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e3f6d27620bf5a504090f88876844f7b
 "Audit your site, scrub credentials, package distributable profiles, and verify installer readiness.","Audite su sitio, limpie credenciales, empaquete perfiles distribuibles y verifique la compatibilidad del instalador.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,deaae538d4210eeff4f03093a4fcfcc9
@@ -119,7 +121,6 @@ Rows,Filas,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.mod
 Policy,Política,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,51359e8b51c63b87d50cb1bab73380e2
 Property,Propiedad,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5ad234cb2cde4266195252a23ca7d84e
 Value,Valor,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,689202409e48743b914713f96d93947c
-Export,Exportar,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0095a9fa74d1713e43e370a7d7846224
 "Include site/{path}/","Incluir site/{path}/",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6abef1bb696d9c3b13335f4efd54ddb0
 "Include {file}","Incluir {file}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,358210d1dce3024ff7147f4eaace9efe
 "Source mode for {module}","Modo de origen para {module}",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a7bff3d41ba210d1e9219d5126091440
@@ -205,8 +206,8 @@ Scrub,Depurar,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.
 "Profile site-%s passed all verification checks.","El perfil site-%s superó todas las comprobaciones de verificación.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c6ab2a6c33e92dcfa00b9b55b1b0eec8
 "Profile site-%s verification reported issues.","La verificación del perfil site-%s informó incidencias.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c197082c4ea3e39cb1e76c52685b8094
 "No saved export plan found for this profile.","No se encontró un plan de exportación guardado para este perfil.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e345d3efdca300efd9633278260938d9
-"Updated site-%s successfully.","site-%s actualizado correctamente.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,41d952c857a73e11518a033c1bce4465
 "Profile update failed.","Error al actualizar el perfil.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6f1e7e6d666ebbbee3ccea88889dbb36
+"Updated site-%s successfully.","site-%s actualizado correctamente.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,41d952c857a73e11518a033c1bce4465
 "Saved preset ""%s"" to site/profiles/%s.json.","Preajuste ""%s"" guardado en site/profiles/%s.json.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4ee75757abfda49365c5b5aeecedbfdf
 "Deleted preset ""%s"".","Preajuste ""%s"" eliminado.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,96d46476acaf23d15b7e63bb6942dc27
 "Preset file could not be deleted (built-in presets cannot be deleted).","No se pudo eliminar el archivo de preajuste (los preajustes integrados están protegidos).",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5c73190cf98e74774a950abda8fefc20
