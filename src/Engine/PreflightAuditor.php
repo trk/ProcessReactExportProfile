@@ -198,7 +198,7 @@ class PreflightAuditor extends Wire
 			'templates' => ['label' => 'Templates & Frontend', 'description' => 'Template files, frontend views, and compiled frontend bundles.', 'defaultIncluded' => true],
 			'classes' => ['label' => 'Custom Page Classes', 'description' => 'ProcessWire custom Page classes mapped to templates.', 'defaultIncluded' => true],
 			'modules' => ['label' => 'Site Modules', 'description' => 'Third-party and custom site modules (selectable individually).', 'defaultIncluded' => true],
-			'assets' => ['label' => 'Page Files & Media', 'description' => 'Uploaded page files and media assets (caches, logs, sessions, backups excluded).', 'defaultIncluded' => true],
+			'assets' => ['label' => 'Page Files & Uploads', 'description' => 'Uploaded page files and media assets (caches, logs, sessions, backups excluded).', 'defaultIncluded' => true],
 			'inertia' => ['label' => 'Inertia Providers', 'description' => 'Custom Inertia data providers and adapters.', 'defaultIncluded' => true],
 			'migrations' => ['label' => 'Database Migrations', 'description' => 'Schema migration files in site/migrations/.', 'defaultIncluded' => true],
 			'seeders' => ['label' => 'Database Seeders', 'description' => 'Data seeders and seed fixtures in site/seeders/.', 'defaultIncluded' => false],

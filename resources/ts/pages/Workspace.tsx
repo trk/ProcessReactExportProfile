@@ -1,5 +1,5 @@
 import { router, useEffect, useState } from '@pw/react/core';
-import { AppShell, type AppShellRecordHeaderProps } from '@pw/react/layout';
+import { AppShell, type AppShellNavSection, type AppShellRecordHeaderProps } from '@pw/react/layout';
 import { Button, ConfirmDialog } from '@pw/react/ui';
 import { useKeyboardShortcuts, useTranslations } from '@pw/react/hooks';
 import type { ExportPlanDto, WorkspaceProps } from '../types';
@@ -117,8 +117,9 @@ export function Workspace(props: WorkspaceProps) {
 
 	const verifiedCount = props.profiles.filter((p) => p.verificationStatus === 'verified').length;
 
-	const navItems = [
+	const tabItems = [
 		{
+			id: 'profiles',
 			key: 'profiles',
 			label: t('workspace.tabProfiles', 'Profiles Library'),
 			description: t(
@@ -132,8 +133,9 @@ export function Workspace(props: WorkspaceProps) {
 			onClick: () => handleNavigateTab('profiles'),
 		},
 		{
+			id: 'builder',
 			key: 'builder',
-			label: t('workspace.tabBuilder', 'Export Workbench'),
+			label: t('workspace.tabBuilder', 'Workbench'),
 			description: t(
 				'workspace.tabBuilderSubtitle',
 				'Configure profile identity, scope, module packaging, secret scrubbing, and post-install tasks.'
@@ -145,6 +147,7 @@ export function Workspace(props: WorkspaceProps) {
 			onClick: () => handleNavigateTab('builder'),
 		},
 		{
+			id: 'presets',
 			key: 'presets',
 			label: t('workspace.tabPresets', 'Presets & CLI'),
 			description: t(
@@ -156,6 +159,19 @@ export function Workspace(props: WorkspaceProps) {
 			badgeVariant: 'muted' as const,
 			active: currentTab === 'presets',
 			onClick: () => handleNavigateTab('presets'),
+		},
+	];
+
+	const navSections: AppShellNavSection[] = [
+		{
+			id: 'export',
+			label: t('workspace.sectionExport', 'Export'),
+			items: [tabItems[0], tabItems[1]],
+		},
+		{
+			id: 'automation',
+			label: t('workspace.sectionAutomation', 'Automation'),
+			items: [tabItems[2]],
 		},
 	];
 
@@ -172,7 +188,7 @@ export function Workspace(props: WorkspaceProps) {
 				}
 			: null;
 
-	const currentMeta = navItems.find((item) => item.key === currentTab) || navItems[0];
+	const currentMeta = tabItems.find((item) => item.key === currentTab) || tabItems[0];
 
 	const recordHeader: AppShellRecordHeaderProps = {
 		title: currentMeta.label,
@@ -230,7 +246,7 @@ export function Workspace(props: WorkspaceProps) {
 					variant: 'outline',
 				},
 			]}
-			navItems={navItems}
+			sections={navSections}
 			activeNav={currentTab}
 			feedback={mappedFeedback}
 			onDismissFeedback={() => setDismissedFeedback(true)}

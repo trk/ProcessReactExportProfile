@@ -1,4 +1,4 @@
-import type { WorkspaceSharedContext } from '@pw/react/layout';
+import type { AppShellNavSection, WorkspaceSharedContext } from '@pw/react/layout';
 
 export type ExportTarget = 'directory' | 'zip' | 'both';
 export type PackagingMode = 'slim' | 'full';
@@ -246,6 +246,7 @@ export interface WorkspaceProps {
 	queueAvailable: boolean;
 	profiles: ProfileSummaryDto[];
 	presets: PresetSummaryDto[];
+	navSections?: AppShellNavSection[];
 	audit: AuditReportDto;
 	defaultPlan: ExportPlanDto;
 	contributorFinishSteps: ContributorFinishStepDto[];

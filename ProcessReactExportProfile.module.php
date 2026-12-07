@@ -508,6 +508,74 @@ class ProcessReactExportProfile extends ProcessReact
 	}
 
 	/**
+	 * Build categorized `AppShellNavSection[]` descriptors shared by the React sidebar
+	 * and `___executeNavJSON()`.
+	 *
+	 * @return list<array{
+	 *   id: string,
+	 *   label: string,
+	 *   items: list<array<string, mixed>>
+	 * }>
+	 */
+	protected function buildNavSections(
+		string $activeTab = '',
+		string $baseUrl = '',
+		int $profilesCount = 0,
+		int $presetsCount = 0,
+		int $secretCount = 0,
+		int $verifiedCount = 0
+	): array {
+		$d = static fn(string $text): string => html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$cleanBase = rtrim(trim($baseUrl), '/');
+		$base = $cleanBase !== '' ? $cleanBase . '/' : '';
+
+		return [
+			[
+				'id' => 'export',
+				'label' => $d($this->_('Export')),
+				'items' => [
+					[
+						'id' => 'profiles',
+						'key' => 'profiles',
+						'label' => $d($this->_('Profiles Library')),
+						'icon' => 'archive',
+						'href' => $base,
+						'badge' => $profilesCount > 0 ? $profilesCount : null,
+						'badgeVariant' => $verifiedCount > 0 ? 'success' : 'muted',
+						'active' => $activeTab === 'profiles',
+					],
+					[
+						'id' => 'builder',
+						'key' => 'builder',
+						'label' => $d($this->_('Workbench')),
+						'icon' => 'package-export',
+						'href' => $base . 'builder/',
+						'badge' => $secretCount > 0 ? $secretCount : null,
+						'badgeVariant' => $secretCount > 0 ? 'warning' : 'muted',
+						'active' => $activeTab === 'builder',
+					],
+				],
+			],
+			[
+				'id' => 'automation',
+				'label' => $d($this->_('Automation')),
+				'items' => [
+					[
+						'id' => 'presets',
+						'key' => 'presets',
+						'label' => $d($this->_('Presets & CLI')),
+						'icon' => 'bookmarks',
+						'href' => $base . 'presets/',
+						'badge' => $presetsCount,
+						'badgeVariant' => 'muted',
+						'active' => $activeTab === 'presets',
+					],
+				],
+			],
+		];
+	}
+
+	/**
 	 * Render AdminTheme flyout navigation items for `Setup > Export Site Profile`.
 	 *
 	 * @param array<string, mixed> $options
@@ -523,27 +591,10 @@ class ProcessReactExportProfile extends ProcessReact
 		$profilesCount = count($runtime->repository()->listProfiles());
 		$presetsCount = count($runtime->presetStore()->listPresets());
 
-		$items = [
-			[
-				'url' => '',
-				'label' => $this->_('Profiles Library'),
-				'badge' => $profilesCount > 0 ? (string) $profilesCount : '',
-				'icon' => 'archive',
-			],
-			[
-				'url' => 'builder/',
-				'label' => $this->_('Export Workbench'),
-				'icon' => 'package-export',
-			],
-			[
-				'url' => 'presets/',
-				'label' => $this->_('Presets & CLI'),
-				'badge' => (string) $presetsCount,
-				'icon' => 'bookmarks',
-			],
-		];
-
-		return $this->buildAdminNavJSON($items, array_merge($options, ['add' => null]));
+		return $this->buildAdminNavJSONFromSections(
+			$this->buildNavSections('', '', $profilesCount, $presetsCount),
+			array_merge($options, ['add' => null])
+		);
 	}
 
 	/**
@@ -565,8 +616,10 @@ class ProcessReactExportProfile extends ProcessReact
 				'confirmLabel' => $d($this->_('Confirm')),
 				'cliEquivalent' => $d($this->_('CLI Equivalent')),
 				'tabProfiles' => $d($this->_('Profiles Library')),
+				'sectionExport' => $d($this->_('Export')),
+				'sectionAutomation' => $d($this->_('Automation')),
 				'tabProfilesSubtitle' => $d($this->_('Browse, inspect, verify, download, or refresh existing exported site profiles.')),
-				'tabBuilder' => $d($this->_('Export Workbench')),
+				'tabBuilder' => $d($this->_('Workbench')),
 				'tabBuilderSubtitle' => $d($this->_('Configure profile identity, scope, module packaging, secret scrubbing, and post-install tasks.')),
 				'tabPresets' => $d($this->_('Presets & CLI')),
 				'tabPresetsSubtitle' => $d($this->_('Apply built-in or saved JSON presets and automate exports from the CLI.')),
@@ -896,8 +949,16 @@ class ProcessReactExportProfile extends ProcessReact
 			'canDownload' => $this->userHasAccess(self::PERMISSION_DOWNLOAD) && !$this->isDemoMode(),
 			'canDelete' => $this->userHasAccess(self::PERMISSION_DELETE) && !$this->isDemoMode(),
 			'queueAvailable' => $runtime->isConsoleQueueAvailable(),
-			'profiles' => $runtime->repository()->listProfiles(),
-			'presets' => $runtime->presetStore()->listPresets(),
+			'profiles' => $profiles = $runtime->repository()->listProfiles(),
+			'presets' => $presets = $runtime->presetStore()->listPresets(),
+			'navSections' => $this->buildNavSections(
+				$tab,
+				$rootUrl,
+				count($profiles),
+				count($presets),
+				(int) ($auditPayload['metrics']['secretCount'] ?? 0),
+				count(array_filter($profiles, static fn(array $p): bool => ($p['verificationStatus'] ?? '') === 'verified'))
+			),
 			'audit' => $auditPayload,
 			'defaultPlan' => $defaultPlan->toArray(),
 			'contributorFinishSteps' => $rules->getFinishSteps(),
