@@ -437,7 +437,7 @@ class ProcessReactExportProfile extends ProcessReact
 		}
 
 		$repo = $runtime->repository();
-		$summary = $repo->getProfileSummary($slug);
+		$summary = $repo->getProfileSummary($slug, false);
 		$zipPath = $repo->resolveZipDownloadPath($slug);
 		if ($summary === null || $zipPath === null) {
 			$runtime->audit('profile.download', 'not_found', ['slug' => $slug]);
@@ -458,14 +458,15 @@ class ProcessReactExportProfile extends ProcessReact
 		}
 
 		$runtime->audit('profile.download', 'ok', ['slug' => $slug, 'file' => basename($zipPath)]);
-		if (!headers_sent()) {
-			header('X-Content-Type-Options: nosniff');
-		}
 		$this->wire()->files->send($zipPath, [
 			'exit' => true,
 			'forceDownload' => true,
 			'downloadFilename' => basename($zipPath),
 			'limitPath' => $repo->getBasePath(),
+		], [
+			'cache-control' => 'private, no-store, no-cache, must-revalidate',
+			'pragma' => 'no-cache',
+			'x-content-type-options' => 'nosniff',
 		]);
 	}
 
@@ -495,13 +496,14 @@ class ProcessReactExportProfile extends ProcessReact
 			throw new Wire404Exception($this->_('Screenshot not found.'));
 		}
 
-		if (!headers_sent()) {
-			header('X-Content-Type-Options: nosniff');
-		}
 		$this->wire()->files->send($resolvedPath, [
 			'exit' => true,
 			'forceDownload' => false,
 			'limitPath' => $repo->getBasePath(),
+		], [
+			'cache-control' => 'private, no-store, no-cache, must-revalidate',
+			'pragma' => 'no-cache',
+			'x-content-type-options' => 'nosniff',
 		]);
 	}
 
@@ -951,7 +953,15 @@ class ProcessReactExportProfile extends ProcessReact
 
 		if ($action === 'verify_profile') {
 			$slug = ExportPlan::normalizeProfileSlug(self::scalarString($payload['slug'] ?? null));
-			$verified = $runtime->verifyProfile($slug, true);
+			$existingSummary = $runtime->repository()->getProfileSummary($slug, false);
+			$canPersistMetadata = $this->isSuperuser()
+				|| (
+					$existingSummary !== null
+					&& (bool) ($existingSummary['hasManifest'] ?? false)
+					&& !(bool) ($existingSummary['containsUsers'] ?? false)
+					&& !(bool) ($existingSummary['containsUnredactedSecrets'] ?? false)
+				);
+			$verified = $runtime->verifyProfile($slug, $canPersistMetadata);
 			if ($verified === null) {
 				return ['ok' => false, 'message' => $this->_('Exported profile not found.')];
 			}
@@ -973,13 +983,23 @@ class ProcessReactExportProfile extends ProcessReact
 				return ['ok' => false, 'message' => $this->_('No saved export plan found for this profile.')];
 			}
 			$plan = ExportPlan::fromArray($savedPlan);
+			$plan->name = $slug;
+			$validationErrors = $runtime->validatePlan($plan);
+			if ($validationErrors !== []) {
+				return ['ok' => false, 'message' => implode(' ', $validationErrors)];
+			}
 			try {
 				$this->assertCanRunPlan($plan);
 			} catch (WirePermissionException $e) {
 				return ['ok' => false, 'message' => $e->getMessage()];
 			}
 			$rules = $this->collectAllRules();
-			$result = $runtime->runner()->runAll($plan, $rules, $this->isSuperuser() && trim($plan->customFinishPhp) !== '', basename(__DIR__));
+			try {
+				$result = $runtime->runner()->runAll($plan, $rules, $this->isSuperuser() && trim($plan->customFinishPhp) !== '', basename(__DIR__));
+			} catch (\Throwable $e) {
+				$runtime->audit('profile.quick_update', 'exception', ['slug' => $slug, 'error' => $e->getMessage()]);
+				return ['ok' => false, 'message' => $this->_('Profile update failed.')];
+			}
 			$ok = ($result['status'] ?? '') === 'completed';
 			if ($ok) {
 				$runtime->invalidateAuditCache();

@@ -209,7 +209,7 @@ class ProfileRepository extends Wire
 	 *
 	 * @return array<string, mixed>|null
 	 */
-	public function getProfileSummary(string $slug): ?array
+	public function getProfileSummary(string $slug, bool $includeSizes = true): ?array
 	{
 		$cleanSlug = ExportPlan::normalizeProfileSlug($slug);
 		if ($cleanSlug === '') {
@@ -231,7 +231,12 @@ class ProfileRepository extends Wire
 		$plan = $this->readSavedPlan($cleanSlug);
 		$info = $this->readInfoMetadata($cleanSlug, $manifest, $plan);
 
-		$dirBytes = $hasDir ? $this->calculateDirectoryBytes($dirPath) : 0;
+		$manifestDirBytes = is_array($manifest) && isset($manifest['directoryBytes']) && is_int($manifest['directoryBytes']) && $manifest['directoryBytes'] >= 0
+			? $manifest['directoryBytes']
+			: null;
+		$dirBytes = !$hasDir
+			? 0
+			: ($manifestDirBytes !== null ? $manifestDirBytes : ($includeSizes ? $this->calculateDirectoryBytes($dirPath) : 0));
 		$zipBytes = $hasZip ? (int) (filesize($zipPath) ?: 0) : 0;
 		$totalBytes = $dirBytes + $zipBytes;
 
@@ -253,7 +258,7 @@ class ProfileRepository extends Wire
 			'version' => (string) ($manifest['version'] ?? ($plan['version'] ?? '1.0.0')),
 			'hasDirectory' => $hasDir,
 			'hasZip' => $hasZip,
-			'hasManifest' => $manifest !== null,
+			'hasManifest' => $manifest !== null && empty($manifest['synthesizedManifest']),
 			'hasScreenshot' => $screenshotFile !== null,
 			'screenshotFilename' => $screenshotFile !== null ? basename($screenshotFile) : '',
 			'directoryBytes' => $dirBytes,
@@ -268,8 +273,12 @@ class ProfileRepository extends Wire
 			'verificationStatus' => $verificationStatus,
 			'verification' => $verification,
 			'checksums' => is_array($manifest['checksums'] ?? null) ? $manifest['checksums'] : [],
-			'containsUsers' => (bool) ($manifest['containsUsers'] ?? false),
-			'containsUnredactedSecrets' => (bool) ($manifest['containsUnredactedSecrets'] ?? false),
+			'containsUsers' => $manifest === null
+				|| !array_key_exists('containsUsers', $manifest)
+				|| (bool) $manifest['containsUsers'],
+			'containsUnredactedSecrets' => $manifest === null
+				|| !array_key_exists('containsUnredactedSecrets', $manifest)
+				|| (bool) $manifest['containsUnredactedSecrets'],
 			'packagingMode' => (string) ($manifest['packagingMode'] ?? ($plan['packagingMode'] ?? ExportPlan::MODE_SLIM)),
 			'canQuickUpdate' => $plan !== null,
 			'plan' => $plan,
@@ -542,10 +551,14 @@ class ProfileRepository extends Wire
 	public function resolveUploadedScreenshot(string $filename): ?string
 	{
 		$clean = basename(trim($filename));
-		if ($clean === '' || str_contains($clean, '..') || str_contains($clean, "\0")) {
+		if ($clean === '' || str_starts_with($clean, '.') || str_contains($clean, '..') || str_contains($clean, "\0")) {
 			return null;
 		}
 		if (preg_match('/^[a-zA-Z0-9._-]+$/', $clean) !== 1) {
+			return null;
+		}
+		$ext = strtolower((string) pathinfo($clean, PATHINFO_EXTENSION));
+		if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp', 'gif'], true)) {
 			return null;
 		}
 

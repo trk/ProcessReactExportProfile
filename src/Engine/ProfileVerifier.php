@@ -213,9 +213,21 @@ class ProfileVerifier extends Wire
 				$zip = new \ZipArchive();
 				if ($zip->open($zipFilePath, \ZipArchive::CHECKCONS) === true) {
 					$numFiles = $zip->numFiles;
+					$unsafeEntries = [];
+					for ($zi = 0; $zi < $numFiles; $zi++) {
+						$st = $zip->statIndex($zi);
+						if (is_array($st) && $this->hasUnsafeZipEntryPath((string) ($st['name'] ?? ''))) {
+							$unsafeEntries[] = (string) ($st['name'] ?? '');
+							if (count($unsafeEntries) >= 5) {
+								break;
+							}
+						}
+					}
 					$zip->close();
-					$zipOk = $numFiles > 0;
-					$zipDetail = sprintf('ZIP archive verified (%d entries, %s).', $numFiles, PreflightAuditor::formatBytes((int) (filesize($zipFilePath) ?: 0)));
+					$zipOk = $numFiles > 0 && $unsafeEntries === [];
+					$zipDetail = $unsafeEntries !== []
+						? 'Unsafe ZIP entry path(s) detected: ' . implode(', ', $unsafeEntries)
+						: sprintf('ZIP archive verified (%d entries, %s).', $numFiles, PreflightAuditor::formatBytes((int) (filesize($zipFilePath) ?: 0)));
 				} else {
 					$zipDetail = 'ZIP archive failed ZipArchive::CHECKCONS integrity verification.';
 				}
@@ -639,7 +651,11 @@ class ProfileVerifier extends Wire
 			if (!is_array($stat)) {
 				continue;
 			}
-			$entryName = str_replace('\\', '/', (string) $stat['name']);
+			$rawEntryName = (string) $stat['name'];
+			if ($this->hasUnsafeZipEntryPath($rawEntryName) && count($forbidden) < 10) {
+				$forbidden[] = $rawEntryName;
+			}
+			$entryName = str_replace('\\', '/', $rawEntryName);
 			if ($rootPrefix === '' && str_starts_with($entryName, 'site-')) {
 				$slash = strpos($entryName, '/');
 				if ($slash !== false) {
@@ -801,5 +817,26 @@ class ProfileVerifier extends Wire
 		}
 
 		return $this->finalizeReport($checks, $checksums);
+	}
+
+	/**
+	 * Detect unsafe ZIP entry paths (Zip-Slip traversal, absolute paths, drive letters, or NUL bytes).
+	 */
+	private function hasUnsafeZipEntryPath(string $entryName): bool
+	{
+		if ($entryName === '' || str_contains($entryName, "\0")) {
+			return true;
+		}
+		$normalized = str_replace('\\', '/', $entryName);
+		if (str_starts_with($normalized, '/') || preg_match('/^[A-Za-z]:/', $normalized) === 1) {
+			return true;
+		}
+		foreach (explode('/', $normalized) as $segment) {
+			if ($segment === '..') {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

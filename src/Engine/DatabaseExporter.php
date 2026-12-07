@@ -528,12 +528,31 @@ class DatabaseExporter extends Wire
 			return [];
 		}
 
+		$includeAllModulesDir = $plan->siteDirectories['modules'] ?? true;
+		$defaultExcludedModules = PreflightAuditor::DEV_RECOMMENDED_EXCLUDES;
+		$entries = scandir($siteModulesPath);
+		if (!is_array($entries)) {
+			return [];
+		}
+
 		$excludedIds = [];
-		foreach ($plan->includedModules as $dirName => $isIncluded) {
-			if ($isIncluded) {
+		foreach ($entries as $entry) {
+			if ($entry === '.' || $entry === '..' || str_starts_with($entry, '.')) {
 				continue;
 			}
-			$dir = $siteModulesPath . DIRECTORY_SEPARATOR . $dirName;
+			$dir = $siteModulesPath . DIRECTORY_SEPARATOR . $entry;
+			if (!is_dir($dir) || is_link($dir)) {
+				continue;
+			}
+
+			$isExcluded = !$includeAllModulesDir
+				|| (in_array($entry, $defaultExcludedModules, true) && !($plan->includedModules[$entry] ?? false))
+				|| (array_key_exists($entry, $plan->includedModules) && !$plan->includedModules[$entry]);
+
+			if (!$isExcluded) {
+				continue;
+			}
+
 			foreach (PreflightAuditor::discoverModuleClassesInDirectory($dir) as $class) {
 				$id = (int) $modulesApi->getModuleID($class);
 				if ($id > 0) {

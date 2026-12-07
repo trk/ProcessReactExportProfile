@@ -275,21 +275,32 @@ class ExportProfileRuntime extends Wire
 		$verification = $this->verifier()->verify($dirPath, $zipPath, $secretNeedles);
 
 		if ($persistMetadata) {
-			$manifest = $repo->readManifest($cleanSlug) ?? [
-				'slug' => $cleanSlug,
-				'dirName' => $dirName,
-				'title' => (string) $summary['title'],
-				'summary' => (string) $summary['summary'],
-				'version' => (string) $summary['version'],
-			];
-			$manifest['verification'] = $verification;
-			$manifest['checksums'] = $verification['checksums'];
-			$repo->writeMetadata(
-				$cleanSlug,
-				$manifest,
-				is_array($summary['plan'] ?? null) ? $summary['plan'] : [],
-				(bool) $summary['hasDirectory'],
-			);
+			$repo->withSlugLock($cleanSlug, static function () use ($repo, $cleanSlug, $dirName, $summary, $verification): void {
+				$existingManifest = $repo->readManifest($cleanSlug);
+				if ($existingManifest === null) {
+					// Fail closed: never synthesize an unflagged manifest that clears the missing-manifest superuser gate
+					$manifest = [
+						'slug' => $cleanSlug,
+						'dirName' => $dirName,
+						'title' => (string) $summary['title'],
+						'summary' => (string) $summary['summary'],
+						'version' => (string) $summary['version'],
+						'containsUsers' => true,
+						'containsUnredactedSecrets' => true,
+						'synthesizedManifest' => true,
+					];
+				} else {
+					$manifest = $existingManifest;
+				}
+				$manifest['verification'] = $verification;
+				$manifest['checksums'] = $verification['checksums'];
+				$repo->writeMetadata(
+					$cleanSlug,
+					$manifest,
+					is_array($summary['plan'] ?? null) ? $summary['plan'] : [],
+					(bool) $summary['hasDirectory'],
+				);
+			});
 		}
 
 		return [

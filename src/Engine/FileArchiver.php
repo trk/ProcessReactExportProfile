@@ -409,8 +409,22 @@ class FileArchiver extends Wire
 			];
 		}
 
+		$cleanProfileDirName = trim($profileDirName, '/\\');
+		if ($cleanProfileDirName === '' || str_contains($cleanProfileDirName, '..') || preg_match('/^[A-Za-z0-9._-]+$/', $cleanProfileDirName) !== 1) {
+			$zip->close();
+			@unlink($tmpZip);
+			return [
+				'ok' => false,
+				'zipFile' => '',
+				'fileCount' => 0,
+				'bytes' => 0,
+				'error' => 'Invalid profile archive directory name.',
+			];
+		}
+
 		$baseLen = strlen($realProfileDir) + 1;
-		$prefix = trim($profileDirName, '/\\') . '/';
+		$realPrefix = rtrim($realProfileDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+		$prefix = $cleanProfileDirName . '/';
 		$count = 0;
 
 		$iterator = new \RecursiveIteratorIterator(
@@ -423,7 +437,11 @@ class FileArchiver extends Wire
 			if ($item->isLink()) {
 				continue;
 			}
-			$rel = str_replace('\\', '/', substr($item->getPathname(), $baseLen));
+			$realItem = realpath($item->getPathname());
+			if ($realItem === false || !str_starts_with($realItem, $realPrefix)) {
+				continue;
+			}
+			$rel = str_replace('\\', '/', substr($realItem, $baseLen));
 			if ($rel === '' || str_starts_with($rel, '.')) {
 				continue;
 			}
@@ -435,7 +453,7 @@ class FileArchiver extends Wire
 			if ($item->isDir()) {
 				$zip->addEmptyDir($prefix . rtrim($rel, '/') . '/');
 			} elseif ($item->isFile()) {
-				$zip->addFile($item->getPathname(), $prefix . $rel);
+				$zip->addFile($realItem, $prefix . $rel);
 				$count++;
 			}
 		}
