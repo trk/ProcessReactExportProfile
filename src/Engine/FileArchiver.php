@@ -396,6 +396,17 @@ class FileArchiver extends Wire
 			];
 		}
 
+		$cleanProfileDirName = trim($profileDirName, '/\\');
+		if ($cleanProfileDirName === '' || str_contains($cleanProfileDirName, '..') || preg_match('/^[A-Za-z0-9._-]+$/', $cleanProfileDirName) !== 1) {
+			return [
+				'ok' => false,
+				'zipFile' => '',
+				'fileCount' => 0,
+				'bytes' => 0,
+				'error' => 'Invalid profile archive directory name.',
+			];
+		}
+
 		$tmpZip = $zipFilePath . '.tmp.' . bin2hex(random_bytes(4));
 		$zip = new \ZipArchive();
 		$opened = $zip->open($tmpZip, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
@@ -406,19 +417,6 @@ class FileArchiver extends Wire
 				'fileCount' => 0,
 				'bytes' => 0,
 				'error' => 'Unable to open ZIP archive for writing (code ' . (string) $opened . ').',
-			];
-		}
-
-		$cleanProfileDirName = trim($profileDirName, '/\\');
-		if ($cleanProfileDirName === '' || str_contains($cleanProfileDirName, '..') || preg_match('/^[A-Za-z0-9._-]+$/', $cleanProfileDirName) !== 1) {
-			$zip->close();
-			@unlink($tmpZip);
-			return [
-				'ok' => false,
-				'zipFile' => '',
-				'fileCount' => 0,
-				'bytes' => 0,
-				'error' => 'Invalid profile archive directory name.',
 			];
 		}
 
