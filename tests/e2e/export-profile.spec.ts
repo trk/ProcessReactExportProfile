@@ -93,8 +93,8 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 			.analyze();
 		expect(profilesAppAxe.violations).toEqual([]);
 
-		// 3. Switch to Export Workbench
-		await sectionNav.getByRole('button', { name: /Export Workbench/i }).click();
+		// 3. Switch to Workbench
+		await sectionNav.getByRole('button', { name: /^Workbench/i }).click();
 		await expect(page.locator('#rpe-profile-name')).toBeVisible();
 
 		// Set profile slug & title
@@ -122,8 +122,8 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 		await page.waitForLoadState('networkidle');
 		await expect(page.getByText('E2E Custom Preset')).toHaveCount(0);
 
-		// 4. Open Export Workbench & verify 12-col desktop layout (Pre-flight Summary sits to the right of Workbench tabs)
-		await sectionNav.getByRole('button', { name: /Export Workbench/i }).click();
+		// 4. Open Workbench & verify 12-col desktop layout (Pre-flight Summary sits to the right of Workbench tabs)
+		await sectionNav.getByRole('button', { name: /^Workbench/i }).click();
 		const formCardBox = await workspaceRoot.getByRole('tab', { name: /Identity & Installer Preview/i }).boundingBox();
 		const summaryCardBox = await workspaceRoot.getByText('Pre-flight Summary').boundingBox();
 		expect(formCardBox).not.toBeNull();
@@ -303,7 +303,7 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 				expect(Object.prototype.hasOwnProperty.call(diff, 'valueSource')).toBe(false);
 			}
 
-			await viewApp.locator('[data-rw-module-nav]').getByRole('button', { name: /Export Workbench/i }).click();
+			await viewApp.locator('[data-rw-module-nav]').getByRole('button', { name: /^Workbench/i }).click();
 			await expect(viewPage.getByRole('button', { name: /Save as Preset/i })).toHaveCount(0);
 			await expect(viewPage.getByRole('button', { name: /Build & Verify Profile/i })).toBeDisabled();
 			viewTracker.assertNoErrors();

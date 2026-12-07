@@ -20,13 +20,8 @@ test('ContributorCollector discovers all 18 ecosystem profile-export.json manife
 	$pw->wire($collector);
 	$merged = $collector->collect();
 
-	// Note: site/modules/Forms/profile-export.json currently declares unsupported rowFilter operator "in"
-	// (canonical contract allows only "equals" | "prefix"), which must surface loudly as a discovery warning
-	// while valid sibling rules from Forms remain active.
 	$warnings = $collector->getDiscoveryWarnings();
-	expect($warnings)->toHaveCount(1)
-		->and($warnings[0])->toContain('Forms/profile-export.json')
-		->and($warnings[0])->toContain('"in"');
+	expect($warnings)->toBe([]);
 
 	$moduleNames = array_map(
 		static fn($set): string => $set->moduleName,
@@ -92,8 +87,8 @@ test('FinishScriptGenerator emits valid method_exists guards for Entries and Nav
 		->toContain("method_exists(\$modInstance, '___reindex')")
 		->toContain("\$modInstance->___reindex();")
 		->toContain("\$wire->modules->isInstalled('Navigation')")
-		->toContain("method_exists(\$modInstance, '___clearCache')")
-		->toContain("\$modInstance->___clearCache();");
+		->toContain("method_exists(\$modInstance, 'clearCache') || method_exists(\$modInstance, '___clearCache')")
+		->toContain("\$modInstance->clearCache();");
 
 	// Verify generated PHP tokens parse without syntax errors
 	$tokens = token_get_all($php, TOKEN_PARSE);
@@ -155,7 +150,7 @@ test('Ecosystem manifests filter transient rows, scrub module JSON & PHPMailer s
 	$rows = [
 		[$validEntryUuid, 'ai-connections', 'eco-ai-conn', json_encode(['label' => 'Primary AI', 'keys_json' => '[{"label":"prod","key":"sk-live-secret-value-123456"}]'], JSON_THROW_ON_ERROR)],
 		['ec000001-0000-4000-8000-000000000002', 'ai-settings', 'eco-ai-settings', json_encode(['qdrant_api_key' => 'qd-secret-token-987654'], JSON_THROW_ON_ERROR)],
-		['ec000001-0000-4000-8000-000000000003', 'ai-usage-logs', 'eco-ai-log', json_encode(['tokens' => 42], JSON_THROW_ON_ERROR)],
+		['ec000001-0000-4000-8000-000000000003', 'ai-mcp-keys', 'eco-ai-mcp-key', json_encode(['key_hash' => 'mcp-key-sha256-digest-99887766'], JSON_THROW_ON_ERROR)],
 		['ec000001-0000-4000-8000-000000000004', 'account', 'eco-account-cfg', json_encode(['secret_key' => 'account-hmac-secret-999999', 'oauth_providers_kv' => ['google' => '{"clientSecret":"goog-secret-88888"}']], JSON_THROW_ON_ERROR)],
 		['ec000001-0000-4000-8000-000000000005', 'account-sessions', 'eco-account-sess', json_encode(['ip' => '127.0.0.1'], JSON_THROW_ON_ERROR)],
 		['ec000001-0000-4000-8000-000000000011', 'account-profiles', 'eco-account-prof', json_encode(['display_name' => 'Eco Member'], JSON_THROW_ON_ERROR)],
@@ -221,7 +216,7 @@ test('Ecosystem manifests filter transient rows, scrub module JSON & PHPMailer s
 			->not->toContain('turnstile-secret-777777')
 			->not->toContain('headless-jwt-secret-666666')
 			// Transient rows & user-scoped rows must be filtered out when excluding users
-			->not->toContain('eco-ai-log')
+			->not->toContain('eco-ai-mcp-key')
 			->not->toContain('eco-account-sess')
 			->not->toContain('eco-account-prof')
 			->not->toContain('eco-forms-sub')
@@ -248,8 +243,9 @@ test('Ecosystem manifests filter transient rows, scrub module JSON & PHPMailer s
 		$sqlWithUsers = (string) file_get_contents($exportWithUsers['file']);
 		expect($sqlWithUsers)->toContain('eco-account-prof')
 			->toContain('eco-hl-key')
+			->toContain('eco-ai-mcp-key')
+			->not->toContain('mcp-key-sha256-digest-99887766')
 			// Still excludes always-filtered rows
-			->not->toContain('eco-ai-log')
 			->not->toContain('eco-account-sess')
 			->not->toContain('eco-forms-sub')
 			->not->toContain('eco-seo-404');
