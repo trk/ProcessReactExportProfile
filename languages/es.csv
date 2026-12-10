@@ -8,9 +8,7 @@ en,es,description,file,hash
 "Unsupported chunk operation.","Operación por bloques no compatible.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,63f6a123ec3e6b01130a25aa11cdc1f4
 "File uploads are disabled in demo mode.","La carga de archivos está deshabilitada en modo demo.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,750553c392521ed6606607125fa88b8f
 "Please select a valid screenshot image.","Seleccione una captura de pantalla válida.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,3b47710b21e3964361f01a37f0d376b3
-"Uploaded screenshot file is unreadable.","La captura de pantalla subida no es legible.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2c9d1a670266558b118ea47359d633aa
 "Screenshot must be under 5 MB.","La captura de pantalla debe pesar menos de 5 MB.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f481b79b770e5d0086a122f366175d87
-"Unsupported image extension. Allowed: PNG, JPG, WEBP, GIF.","Extensión de imagen no compatible. Permitidas: PNG, JPG, WEBP, GIF.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fc3aaa0571d7e7ff680c1c84164b47b7
 "Uploaded file is not a valid image.","El archivo subido no es una imagen válida.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,686dbb0fdfa96347664176d487b18cff
 "Failed to store uploaded screenshot.","Error al guardar la captura de pantalla subida.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0c5df6336006ae692e2b9de216ee54ae
 "Screenshot failed file security validation.","La captura de pantalla no superó la validación de seguridad.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,931107e9f460ed8a7049dea11f6dbd17
@@ -81,6 +79,11 @@ Slim,Ligero,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.mo
 "Save as Preset","Guardar como preajuste",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fd0cd2b1c85ba476dfc8a0258f0a682e
 "Preset slug (e.g. agency-starter)","Slug del preajuste (ej. agencia-starter)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ba532c5aa4da7066bc88cc20c73f27d8
 "Display title","Título visible",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,9e3b95d7c76b34fc36feceba25606caf
+"1. Identity","1. Identidad",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f81e321f28f60578c031d5868372bb86
+"2. Scope","2. Alcance",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,fc0646bfbb48728462234d201dc61d10
+"3. Modules","3. Módulos",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,ed55f1dad24e3cd6773ae3a65049c9b1
+"4. Database","4. Base de datos",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,8227aed3524d796f7dbe6d2b74a89e43
+"5. Config","5. Configuración",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,984a1cdea6db334c4b81153073af6902
 "1. Identity & Installer Preview","1. Identidad y vista previa",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,2c06daa22ee8a8dae53fb52048de2fcf
 "2. Site Scope & Exclusions","2. Alcance del sitio y exclusiones",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,a069be84ef6a34a5bec618516ff35d5a
 "3. Modules & Packaging","3. Módulos y empaquetado",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,5f0ab22fe663f90395ef52a73fc53118
@@ -92,9 +95,9 @@ Slim,Ligero,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.mo
 Summary,Resumen,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,290612199861c31d1036b185b4e69b75
 Version,Versión,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,34b6cd75171affba6957e308dcbd92be
 "Output Target","Destino de salida",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c39a681a57cf19909ce533934ecd9acf
-"Directory + ZIP Archive","Directorio + Archivo ZIP",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,471aad4e226d4034ce5633abed744296
-"Server Directory Only","Solo directorio del servidor",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,b94da3bc5bbc982402794466a0f9b480
-"ZIP Archive Only","Solo archivo ZIP",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,c7011d464b6006bd3ccdb82f0e56cca0
+"Dir + ZIP","Carpeta + ZIP",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f8d9b5915840cf380e8203cb8506471f
+Directory,Directorio,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e73cda510e8bb947f7e61089e5581494
+"ZIP Only","Solo ZIP",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,8e2b044e49e129519220290a9a8a06d1
 "Installer Screenshot (Optional)","Captura de pantalla (Opcional)",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e71fe71176e46700afe1efa16ccfb312
 "PNG, JPG, WEBP or GIF up to 5 MB. Recommended >= 760px wide.","PNG, JPG, WEBP o GIF de hasta 5 MB. Recomendado >= 760px de ancho.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,61bec9bc6442f96076967481320ee6ac
 "Choose Screenshot","Elegir captura",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,4351e5e8d96629f078be8330607a30b1
@@ -106,7 +109,6 @@ Remove,Quitar,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.
 "Export did not complete within the chunk step limit.","La exportación no se completó dentro del límite de pasos por fragmentos.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f05c3c4a37edcfc40a9856163799b15f
 "Export failed.","La exportación falló.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,77ee72cd93321c40eea399ed13281141
 "Export execution failed.","Falló la ejecución de la exportación.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,dfda7603b3ffe5053fd30da750ef3c2e
-Directory,Directorio,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e73cda510e8bb947f7e61089e5581494
 Files,Archivos,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,91f3a2c0e4424c87689525da44c4db11
 Include,Incluir,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f4d72a64acd8929c0cc9ed96a7a336cc
 Module,Módulo,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,e55f75a29310d7b60f7ac1d390c8ae42
@@ -150,8 +152,8 @@ Core,Núcleo,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.m
 Field,Campo,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,6f16a5f8ff5d75ab84c018adacdfcbb7
 Operational,Operacional,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,431accab7897f05b0424e002ca30391d
 "Test Artifact","Artefacto de prueba",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1b38746ceebda3fdc01484c6fbc52c74
-"Schema + Data","Esquema + Datos",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,58273984bb48d77dd99b8844236b3244
-"Schema Only","Solo esquema",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,1b85fb8bb4bf7443e5db65ad18bb180e
+Data,Datos,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,f6068daa29dbb05a7ead1e3b5a48bbee
+Schema,Esquema,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,7146a60667b422e69fd050fe1df6859a
 Exclude,Excluir,,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,843f2812f595e7ec7c5036e89fde02d6
 "Detected Secrets & Credentials","Secretos y credenciales detectados",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,05b99fffb4a8a30e608f55619120595d
 "No exposed secrets detected across config, modules, or contributor records.","No se detectaron secretos expuestos en configuración, módulos o registros.",,site/modules/ProcessReactExportProfile/ProcessReactExportProfile.module.php,0e91f2abdf3149f8b65f68bc0816e419
