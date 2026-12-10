@@ -124,7 +124,7 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 
 		// 4. Open Workbench & verify 12-col desktop layout (Pre-flight Summary sits to the right of Workbench tabs)
 		await sectionNav.getByRole('button', { name: /^Workbench/i }).click();
-		const formCardBox = await workspaceRoot.getByRole('tab', { name: /Identity & Installer Preview/i }).boundingBox();
+		const formCardBox = await workspaceRoot.getByRole('tab', { name: /1\. Identity/i }).boundingBox();
 		const summaryCardBox = await workspaceRoot.getByText('Pre-flight Summary').boundingBox();
 		expect(formCardBox).not.toBeNull();
 		expect(summaryCardBox).not.toBeNull();
@@ -143,7 +143,7 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 		await bothSegment.click();
 		await expect(bothSegment).toHaveAttribute('aria-checked', 'true');
 
-		await page.getByRole('tab', { name: /Site Scope/i }).click();
+		await page.getByRole('tab', { name: /2\. Scope/i }).click();
 		const exclusionsInput = page.locator('#rpe-custom-exclusions');
 		await expect(exclusionsInput).toBeVisible();
 		await exclusionsInput.fill('templates/**/*.map');
@@ -157,7 +157,7 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 		}
 
 		// Inspect Secrets tab & WCAG check on Workbench
-		await page.getByRole('tab', { name: /Database & Secret Scrubber/i }).click();
+		await page.getByRole('tab', { name: /4\. Database/i }).click();
 		await expect(page.getByText(/Detected Secrets & Credentials/i)).toBeVisible();
 		const workbenchAxe = await new AxeBuilder({ page })
 			.include('[data-rpe-workspace]')
@@ -186,8 +186,9 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 		await expect(page.getByText(/SHA-256 Integrity Checksums/i)).toBeVisible();
 		await page.getByRole('dialog').getByRole('button', { name: /Close/i }).first().click();
 
-		const deleteProfileBtn = page.getByRole('button', { name: new RegExp(`Delete site-${E2E_PROFILE_SLUG}`, 'i') });
-		await deleteProfileBtn.click();
+		const actionsMenuBtn = page.getByRole('button', { name: new RegExp(`Actions site-${E2E_PROFILE_SLUG}`, 'i') });
+		await actionsMenuBtn.click();
+		await page.getByRole('menuitem', { name: /^Delete$/i }).click();
 		const confirmDel = page.getByRole('dialog');
 		await expect(confirmDel).toBeVisible();
 		await confirmDel.getByRole('checkbox').check();
@@ -321,9 +322,9 @@ test.describe('ProcessReactExportProfile Admin Workspace & Export Flow', () => {
 			await loginAdmin(runPage, `${moduleUrl}builder/`, runUsername, pass);
 			await runPage.goto(`${moduleUrl}builder/`, { waitUntil: 'networkidle' });
 			await expect(runPage.locator('#rpe-profile-name')).toBeVisible();
-			await runPage.getByRole('tab', { name: /Database & Secret Scrubber/i }).click();
+			await runPage.getByRole('tab', { name: /4\. Database/i }).click();
 			await expect(runPage.locator('#rpe-scrub-secrets')).toBeDisabled();
-			await runPage.getByRole('tab', { name: /Config Diff & finish\.php/i }).click();
+			await runPage.getByRole('tab', { name: /5\. Config/i }).click();
 			await expect(runPage.locator('#rpe-custom-finish-php')).toHaveCount(0);
 			runTracker.assertNoErrors();
 			await runCtx.close();

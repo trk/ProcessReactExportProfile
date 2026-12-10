@@ -62,7 +62,7 @@ spl_autoload_register(static function (string $class) use ($projectRoot, $module
 		}
 	}
 
-	$coreMatches = glob($projectRoot . '/wire/core/{' . $short . ',*/' . $short . '}.php', GLOB_BRACE);
+	$coreMatches = glob($projectRoot . '/wire/core/{' . $short . ',*/' . $short . ',*/*/' . $short . '}.php', GLOB_BRACE);
 	if (is_array($coreMatches) && isset($coreMatches[0]) && is_file($coreMatches[0])) {
 		require_once $coreMatches[0];
 
