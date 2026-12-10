@@ -4,7 +4,6 @@ import {
 	Button,
 	Card,
 	CardContent,
-	Combobox,
 	Input,
 	Label,
 	Tabs,
@@ -12,6 +11,7 @@ import {
 	TabsList,
 	TabsTrigger,
 } from '@pw/react/ui';
+import { Fields } from '@pw/react/fields';
 import { fetchGatewayJson, useTranslations } from '@pw/react/hooks';
 import { getOptionalReactRuntime } from '@pw/react/optional';
 import type {
@@ -79,9 +79,9 @@ export function BuilderPanel({
 	onExportFinished,
 }: BuilderPanelProps) {
 	const { t } = useTranslations('ProcessReactExportProfile');
-	const fileInputRef = useRef<HTMLInputElement | null>(null);
 	const exportAbortRef = useRef<AbortController | null>(null);
 	const uploadAbortRef = useRef<AbortController | null>(null);
+	const [screenshotResetKey, setScreenshotResetKey] = useState(0);
 
 	useEffect(() => {
 		const runtime = getOptionalReactRuntime();
@@ -200,11 +200,9 @@ export function BuilderPanel({
 			if (uploadAbortRef.current === abortController) {
 				uploadAbortRef.current = null;
 			}
-			if (fileInputRef.current) {
-				fileInputRef.current.value = '';
-			}
 			if (!abortController.signal.aborted) {
 				setUploadingShot(false);
+				setScreenshotResetKey((prev) => prev + 1);
 			}
 		}
 	};
@@ -324,27 +322,31 @@ export function BuilderPanel({
 			<Card>
 				<CardContent className="flex flex-wrap items-end justify-between gap-3 p-4">
 					<div className="flex min-w-0 flex-wrap items-end gap-2.5">
-						<div className="min-w-0 space-y-1">
+						<div className="flex min-w-0 flex-col gap-1">
 							<Label htmlFor="rpe-preset-select">{t('builder.presetBarLabel', 'Load Preset Recipe')}</Label>
-							<Combobox
-								id="rpe-preset-select"
-								value={selectedPreset}
-								clearable={false}
-								onValueChange={(nextValue: string) => {
-									if (nextValue !== '') {
-										setSelectedPreset(nextValue);
-									}
-								}}
-								options={presets.map((p) => ({
-									value: p.slug,
-									label: p.label,
-									description: p.builtIn
-										? t('presets.builtInBadge', 'Built-in')
-										: t('presets.customBadge', 'Saved JSON'),
-									icon: p.builtIn ? 'bookmarks' : 'bookmark',
-								}))}
-								className="w-full sm:w-72 max-w-full"
-							/>
+							<div className="w-full sm:w-72 max-w-full">
+								<Fields.ComboboxFieldControl
+									id="rpe-preset-select"
+									name="rpe_preset_select"
+									controlType="combobox"
+									value={selectedPreset}
+									clearable={false}
+									onValueChange={(_name: string, nextValue: unknown) => {
+										const str = String(nextValue ?? '');
+										if (str !== '') {
+											setSelectedPreset(str);
+										}
+									}}
+									options={presets.map((p) => ({
+										value: p.slug,
+										label: p.label,
+										description: p.builtIn
+											? t('presets.builtInBadge', 'Built-in')
+											: t('presets.customBadge', 'Saved JSON'),
+										icon: p.builtIn ? 'bookmarks' : 'bookmark',
+									}))}
+								/>
+							</div>
 						</div>
 						<Button variant="outline" size="md" icon="bookmarks" onClick={handleApplyPreset}>
 							{t('builder.applyPreset', 'Apply Preset')}
@@ -371,16 +373,22 @@ export function BuilderPanel({
 				{showSavePresetForm && canRun && (
 					<CardContent className="border-t border-border bg-muted/25 p-4">
 						<div className="flex flex-wrap items-end gap-3">
-							<div className="min-w-45 flex-1 space-y-1">
+							<div className="flex min-w-45 flex-1 flex-col gap-1">
 								<Label htmlFor="rpe-save-preset-slug">{t('builder.presetNamePlaceholder', 'Preset slug (e.g. agency-starter)')}</Label>
-								<Input
-									id="rpe-save-preset-slug"
+								<Fields.SchemaField
+									field={{
+										id: 'rpe-save-preset-slug',
+										name: 'rpe_save_preset_slug',
+										type: 'slug',
+										label: '',
+										placeholder: t('builder.presetNamePlaceholder', 'Preset slug (e.g. agency-starter)'),
+									}}
 									value={savePresetSlug}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSavePresetSlug(e.target.value)}
-									placeholder={t('builder.presetNamePlaceholder', 'Preset slug (e.g. agency-starter)')}
+									suppressInlineSettings={true}
+									onChange={(nextVal: unknown) => setSavePresetSlug(String(nextVal ?? ''))}
 								/>
 							</div>
-							<div className="min-w-45 flex-1 space-y-1">
+							<div className="flex min-w-45 flex-1 flex-col gap-1">
 								<Label htmlFor="rpe-save-preset-label">{t('builder.presetLabelPlaceholder', 'Display title')}</Label>
 								<Input
 									id="rpe-save-preset-label"
@@ -411,19 +419,19 @@ export function BuilderPanel({
 					<Tabs value={sectionTab} onValueChange={setSectionTab}>
 						<TabsList className="flex h-auto w-full flex-wrap justify-start gap-1">
 							<TabsTrigger value="identity" icon="photo">
-								{t('builder.secIdentity', '1. Identity & Installer Preview')}
+								{t('builder.tabIdentity', '1. Identity')}
 							</TabsTrigger>
 							<TabsTrigger value="scope" icon="folder-code">
-								{t('builder.secScope', '2. Site Scope & Exclusions')}
+								{t('builder.tabScope', '2. Scope')}
 							</TabsTrigger>
 							<TabsTrigger value="modules" icon="package">
-								{t('builder.secModules', '3. Modules & Packaging')}
+								{t('builder.tabModules', '3. Modules')}
 							</TabsTrigger>
 							<TabsTrigger value="database" icon="shield-lock" badge={audit.secrets.length > 0 ? audit.secrets.length : undefined}>
-								{t('builder.secDatabase', '4. Database & Secret Scrubber')}
+								{t('builder.tabDatabase', '4. Database')}
 							</TabsTrigger>
 							<TabsTrigger value="config" icon="file-code">
-								{t('builder.secConfigFinish', '5. Config Diff & finish.php')}
+								{t('builder.tabConfig', '5. Config')}
 							</TabsTrigger>
 						</TabsList>
 
@@ -439,7 +447,8 @@ export function BuilderPanel({
 								uploadError={uploadError}
 								activePreviewUrl={activePreviewUrl}
 								canRun={canRun}
-								fileInputRef={fileInputRef}
+								screenshotResetKey={screenshotResetKey}
+								onResetScreenshotControl={() => setScreenshotResetKey((prev) => prev + 1)}
 								onUploadScreenshot={handleUploadScreenshot}
 							/>
 						</TabsContent>

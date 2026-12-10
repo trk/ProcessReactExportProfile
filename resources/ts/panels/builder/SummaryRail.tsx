@@ -93,33 +93,7 @@ export function SummaryRail({
 						</div>
 					</div>
 
-					{audit.warnings.length > 0 && (
-						<div className="space-y-2">
-							<div className="text-xs font-medium text-foreground">
-								{t('builder.railWarningsHeading', 'Pre-flight Notices')}
-							</div>
-							<div className="space-y-1.5">
-								{audit.warnings.slice(0, 4).map((w, idx) => (
-									<div
-										key={`${w.code}-${idx}`}
-										className="flex items-start gap-2 rounded-md border border-border bg-muted/25 px-2.5 py-2 text-[11px]"
-									>
-										<DynamicIcon
-											name={w.severity === 'warning' ? 'alert-triangle' : 'info-circle'}
-											className={
-												w.severity === 'warning'
-													? 'mt-0.5 size-3.5 shrink-0 text-warning'
-													: 'mt-0.5 size-3.5 shrink-0 text-primary'
-											}
-										/>
-										<span className="text-muted-foreground leading-snug">{w.message}</span>
-									</div>
-								))}
-							</div>
-						</div>
-					)}
-
-					<div className="space-y-2 pt-1">
+					<div className="space-y-2">
 						<Button
 							variant="primary"
 							icon="rocket"
@@ -144,6 +118,37 @@ export function SummaryRail({
 							</Button>
 						)}
 					</div>
+
+					{audit.warnings.length > 0 && (
+						<div className="space-y-2 border-t border-border pt-3">
+							<div className="text-xs font-medium text-foreground">
+								{t('builder.railWarningsHeading', 'Pre-flight Notices')}
+							</div>
+							<div
+								tabIndex={0}
+								role="region"
+								aria-label={t('builder.railWarningsHeading', 'Pre-flight Notices')}
+								className="max-h-56 space-y-1.5 overflow-y-auto pr-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+							>
+								{audit.warnings.slice(0, 4).map((w, idx) => (
+									<div
+										key={`${w.code}-${idx}`}
+										className="flex items-start gap-2 rounded-md border border-border bg-muted/25 px-2.5 py-2 text-[11px]"
+									>
+										<DynamicIcon
+											name={w.severity === 'warning' ? 'alert-triangle' : 'info-circle'}
+											className={
+												w.severity === 'warning'
+													? 'mt-0.5 size-3.5 shrink-0 text-warning'
+													: 'mt-0.5 size-3.5 shrink-0 text-primary'
+											}
+										/>
+										<span className="text-muted-foreground leading-snug">{w.message}</span>
+									</div>
+								))}
+							</div>
+						</div>
+					)}
 				</CardContent>
 			</Card>
 

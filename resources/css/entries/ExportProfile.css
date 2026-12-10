@@ -1,2 +1,12 @@
 @import "../../../../React/resources/css/module-delta.css";
 @source "../../ts/**/*.{ts,tsx}";
+
+[data-rpe-preview-img] {
+	height: 100% !important;
+}
+
+/* Keep portaled menus and combobox popups above TracyDebugger (z-index: 20000) */
+#_rw_portal_root [data-rw-portal-overlay],
+#_rw_portal_root :has(> [data-rw-portal-overlay]) {
+	z-index: 30000 !important;
+}

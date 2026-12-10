@@ -10,6 +10,8 @@ import {
 	CardHeader,
 	CardTitle,
 	CopyValueButton,
+	DropdownMenu,
+	type DropdownMenuItem,
 	EmptyState,
 	Separator,
 	Sheet,
@@ -181,13 +183,78 @@ export function ProfilesPanel({
 								{profiles.map((profile) => {
 									const requiresSuperForDownload =
 										(profile.containsUsers || profile.containsUnredactedSecrets || profile.hasManifest === false) && !isSuperuser;
+									const compactUpdated = profile.updatedAt
+										? profile.updatedAt.slice(0, 10)
+										: '—';
+									const actionMenuItems: DropdownMenuItem[] = [
+										{
+											key: 'preview',
+											label: t('profiles.previewInstaller', 'Installer Preview'),
+											icon: 'eye',
+											onSelect: () => setPreviewSlug(profile.slug),
+										},
+										...(canRun
+											? [
+													{
+														key: 'verify',
+														label: t('profiles.verifyProfile', 'Verify'),
+														icon: 'shield-check',
+														disabled: busyAction !== null,
+														onSelect: () => onVerify(profile.slug),
+													},
+												]
+											: []),
+										...(canRun && profile.canQuickUpdate
+											? [
+													{
+														key: 'quick-update',
+														label: t('profiles.updateProfile', 'Quick Update'),
+														icon: 'refresh',
+														disabled: busyAction !== null,
+														onSelect: () => onConfirmUpdate(profile.slug),
+													},
+												]
+											: []),
+										...(canRun && profile.plan
+											? [
+													{
+														key: 'edit-workbench',
+														label: t('profiles.loadIntoBuilder', 'Edit in Workbench'),
+														icon: 'adjustments',
+														onSelect: () => {
+															if (profile.plan) {
+																onEditInBuilder(profile.plan);
+															}
+														},
+													},
+												]
+											: []),
+										...(canDelete
+											? [
+													{
+														key: 'delete',
+														label: t('profiles.deleteProfile', 'Delete'),
+														icon: 'trash',
+														variant: 'danger' as const,
+														separatorBefore: true,
+														disabled: busyAction !== null,
+														onSelect: () => onConfirmDelete(profile.slug),
+													},
+												]
+											: []),
+									];
 
 									return (
 										<TableRow key={profile.slug}>
 											<TableCell>
-												<div className="space-y-1">
-													<div className="flex flex-wrap items-center gap-2">
-														<span className="font-medium text-foreground">{profile.title}</span>
+												<div className="min-w-[180px] max-w-[270px] 2xl:max-w-[360px] space-y-1">
+													<div className="flex flex-wrap items-center gap-1.5">
+														<span
+															className="max-w-full truncate font-medium text-foreground"
+															title={profile.title}
+														>
+															{profile.title}
+														</span>
 														<Badge variant="outline" mono>
 															{profile.dirName}
 														</Badge>
@@ -208,14 +275,17 @@ export function ProfilesPanel({
 														)}
 													</div>
 													{profile.summary && (
-														<p className="max-w-lg truncate text-xs text-muted-foreground">
+														<p
+															className="truncate text-xs text-muted-foreground"
+															title={profile.summary}
+														>
 															{profile.summary}
 														</p>
 													)}
 												</div>
 											</TableCell>
-											<TableCell>
-												<div className="flex flex-wrap gap-1.5">
+											<TableCell className="whitespace-nowrap">
+												<div className="inline-flex flex-nowrap items-center gap-1">
 													{profile.hasDirectory && (
 														<Badge variant="outline" icon="folder">
 															DIR
@@ -228,63 +298,43 @@ export function ProfilesPanel({
 													)}
 												</div>
 											</TableCell>
-											<TableCell className="text-right font-mono text-xs tabular-nums">
+											<TableCell className="text-right font-mono text-xs tabular-nums whitespace-nowrap">
 												{profile.totalFormatted}
 											</TableCell>
-											<TableCell>{renderStatusBadge(profile.verificationStatus)}</TableCell>
-											<TableCell className="text-xs tabular-nums text-muted-foreground">
-												{profile.updatedAt || '—'}
+											<TableCell className="whitespace-nowrap">{renderStatusBadge(profile.verificationStatus)}</TableCell>
+											<TableCell
+												className="text-xs tabular-nums text-muted-foreground whitespace-nowrap"
+												title={profile.updatedAt || undefined}
+											>
+												{compactUpdated}
 											</TableCell>
-											<TableCell className="text-right">
-												<div className="inline-flex flex-wrap items-center justify-end gap-2">
+											<TableCell className="text-right whitespace-nowrap">
+												<div className="inline-flex flex-nowrap items-center justify-end gap-1.5">
 													<Button
 														variant="outline"
 														size="sm"
 														icon="eye"
+														aria-label={`${t('profiles.previewInstaller', 'Installer Preview')} ${profile.dirName}`}
+														title={t('profiles.previewInstaller', 'Installer Preview')}
 														onClick={() => setPreviewSlug(profile.slug)}
-													>
-														{t('profiles.previewInstaller', 'Installer Preview')}
-													</Button>
-													{canRun && (
-														<Button
-															variant="outline"
-															size="sm"
-															icon="shield-check"
-															disabled={busyAction !== null}
-															onClick={() => onVerify(profile.slug)}
-														>
-															{t('profiles.verifyProfile', 'Verify')}
-														</Button>
-													)}
-													{canRun && profile.canQuickUpdate && (
-														<Button
-															variant="outline"
-															size="sm"
-															icon="refresh"
-															disabled={busyAction !== null}
-															onClick={() => onConfirmUpdate(profile.slug)}
-														>
-															{t('profiles.updateProfile', 'Quick Update')}
-														</Button>
-													)}
+													/>
 													{canDownload && profile.hasZip && !requiresSuperForDownload && safeDownloadBase !== '' && (
 														<Button variant="primary" size="sm" icon="download" asChild>
-															<a href={`${safeDownloadBase}?profile=${encodeURIComponent(profile.slug)}`}>
-																{t('profiles.downloadZip', 'Download ZIP')}
+															<a
+																href={`${safeDownloadBase}?profile=${encodeURIComponent(profile.slug)}`}
+																aria-label={`${t('profiles.downloadZip', 'Download ZIP')} ${profile.dirName}`}
+																title={t('profiles.downloadZip', 'Download ZIP')}
+															>
+																ZIP
 															</a>
 														</Button>
 													)}
-													{canDelete && (
-														<Button
-															variant="ghost"
-															size="sm"
-															icon="trash"
-															className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-															aria-label={`${t('profiles.deleteProfile', 'Delete')} ${profile.dirName}`}
-															disabled={busyAction !== null}
-															onClick={() => onConfirmDelete(profile.slug)}
-														/>
-													)}
+													<DropdownMenu
+														align="end"
+														triggerIcon="more-horizontal"
+														triggerAriaLabel={`${t('profiles.colActions', 'Actions')} ${profile.dirName}`}
+														items={actionMenuItems}
+													/>
 												</div>
 											</TableCell>
 										</TableRow>
@@ -325,11 +375,12 @@ export function ProfilesPanel({
 									{activePreview.summary || '—'}
 								</p>
 								{activeScreenshotUrl !== '' ? (
-									<div className="overflow-hidden rounded-md border border-border bg-background">
+									<div className="aspect-[16/10] max-h-64 w-full overflow-hidden rounded-md border border-border bg-muted/20">
 										<img
+											data-rpe-preview-img=""
 											src={activeScreenshotUrl}
 											alt={activePreview.title}
-											className="block max-h-64 w-full object-cover"
+											className="block size-full object-cover object-top"
 										/>
 									</div>
 								) : (

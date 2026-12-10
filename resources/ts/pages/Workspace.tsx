@@ -205,7 +205,9 @@ export function Workspace(props: WorkspaceProps) {
 				>
 					{t('workspace.refreshAudit', 'Refresh Audit')}
 				</Button>
-				{currentTab !== 'builder' && props.canRun ? (
+				{currentTab !== 'builder' &&
+				props.canRun &&
+				!(currentTab === 'profiles' && props.profiles.length === 0) ? (
 					<Button
 						variant="primary"
 						size="sm"

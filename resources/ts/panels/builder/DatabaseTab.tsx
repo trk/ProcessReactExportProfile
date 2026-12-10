@@ -160,48 +160,67 @@ export function DatabaseTab({
 							{t('builder.secretsEmpty', 'No exposed secrets detected across config, modules, or contributor records.')}
 						</p>
 					) : (
-						<Table>
-							<TableHeader>
-								<TableRow>
-									<TableHead>{t('builder.colLocation', 'Location')}</TableHead>
-									<TableHead>{t('builder.colKey', 'Key')}</TableHead>
-									<TableHead>{t('builder.colMaskedValue', 'Masked Value')}</TableHead>
-									<TableHead className="text-right">{t('builder.secretKeepLabel', 'Keep raw value')}</TableHead>
-								</TableRow>
-							</TableHeader>
-							<TableBody>
-								{audit.secrets.map((sec) => {
-									const kept = !plan.scrubSecrets || plan.secretKeepAllowlist.includes(sec.id);
-									return (
-										<TableRow key={sec.id}>
-											<TableCell className="font-mono text-xs text-foreground">{sec.location}</TableCell>
-											<TableCell className="font-mono text-xs text-muted-foreground">{sec.key}</TableCell>
-											<TableCell className="font-mono text-xs text-muted-foreground">{sec.maskedPreview}</TableCell>
-											<TableCell className="text-right">
-												<div className="inline-flex justify-end">
-													<Switch
-														checked={kept}
-														disabled={!isSuperuser || !plan.scrubSecrets}
-														aria-label={t('builder.ariaKeepSecret', { key: sec.key }, 'Keep raw secret {key}')}
-														onCheckedChange={(val: boolean) => {
-															setPlan((prev) => {
-																const next = new Set(prev.secretKeepAllowlist);
-																if (val) {
-																	next.add(sec.id);
-																} else {
-																	next.delete(sec.id);
-																}
-																return { ...prev, secretKeepAllowlist: Array.from(next) };
-															});
-														}}
-													/>
-												</div>
-											</TableCell>
-										</TableRow>
-									);
-								})}
-							</TableBody>
-						</Table>
+						<div
+							tabIndex={0}
+							role="region"
+							aria-label={t('builder.secretsHeading', 'Detected Secrets & Credentials')}
+							className="max-h-72 overflow-y-auto rounded-md border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+						>
+							<Table>
+								<TableHeader>
+									<TableRow>
+										<TableHead>{t('builder.colLocation', 'Location')}</TableHead>
+										<TableHead>{t('builder.colKey', 'Key')}</TableHead>
+										<TableHead>{t('builder.colMaskedValue', 'Masked Value')}</TableHead>
+										<TableHead className="text-right whitespace-nowrap">{t('builder.secretKeepLabel', 'Keep raw value')}</TableHead>
+									</TableRow>
+								</TableHeader>
+								<TableBody>
+									{audit.secrets.map((sec) => {
+										const kept = !plan.scrubSecrets || plan.secretKeepAllowlist.includes(sec.id);
+										return (
+											<TableRow key={sec.id}>
+												<TableCell
+													className="max-w-[200px] truncate font-mono text-xs text-foreground"
+													title={sec.location}
+												>
+													{sec.location}
+												</TableCell>
+												<TableCell
+													className="max-w-[160px] truncate font-mono text-xs text-muted-foreground"
+													title={sec.key}
+												>
+													{sec.key}
+												</TableCell>
+												<TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
+													{sec.maskedPreview}
+												</TableCell>
+												<TableCell className="text-right whitespace-nowrap">
+													<div className="inline-flex justify-end">
+														<Switch
+															checked={kept}
+															disabled={!isSuperuser || !plan.scrubSecrets}
+															aria-label={t('builder.ariaKeepSecret', { key: sec.key }, 'Keep raw secret {key}')}
+															onCheckedChange={(val: boolean) => {
+																setPlan((prev) => {
+																	const next = new Set(prev.secretKeepAllowlist);
+																	if (val) {
+																		next.add(sec.id);
+																	} else {
+																		next.delete(sec.id);
+																	}
+																	return { ...prev, secretKeepAllowlist: Array.from(next) };
+																});
+															}}
+														/>
+													</div>
+												</TableCell>
+											</TableRow>
+										);
+									})}
+								</TableBody>
+							</Table>
+						</div>
 					)}
 				</div>
 
@@ -232,16 +251,21 @@ export function DatabaseTab({
 									const policy = plan.tablePolicies[tbl.name] ?? tbl.defaultPolicy;
 									return (
 										<TableRow key={tbl.name}>
-											<TableCell className="font-mono text-xs text-foreground">{tbl.name}</TableCell>
-											<TableCell>
+											<TableCell
+												className="max-w-[200px] truncate font-mono text-xs text-foreground"
+												title={tbl.name}
+											>
+												{tbl.name}
+											</TableCell>
+											<TableCell className="whitespace-nowrap">
 												<Badge variant={tbl.category === 'test_artifact' ? 'warning' : 'outline'}>
 													{categoryLabel(tbl.category)}
 												</Badge>
 											</TableCell>
-											<TableCell className="text-right font-mono text-xs tabular-nums">
+											<TableCell className="text-right font-mono text-xs tabular-nums whitespace-nowrap">
 												{tbl.rows}
 											</TableCell>
-											<TableCell className="text-right">
+											<TableCell className="text-right whitespace-nowrap">
 												<div className="inline-flex min-w-max justify-end">
 													<Fields.SegmentedFieldControl
 														controlType="segmented"
@@ -262,8 +286,8 @@ export function DatabaseTab({
 															}
 														}}
 														options={[
-															{ value: 'data', label: t('builder.policyData', 'Schema + Data') },
-															{ value: 'schema_only', label: t('builder.policySchemaOnly', 'Schema Only') },
+															{ value: 'data', label: t('builder.policyData', 'Data') },
+															{ value: 'schema_only', label: t('builder.policySchemaOnly', 'Schema') },
 															{ value: 'exclude', label: t('builder.policyExclude', 'Exclude') },
 														]}
 													/>

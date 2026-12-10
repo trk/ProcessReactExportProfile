@@ -89,10 +89,10 @@ export function ScopeTab({ plan, setPlan, audit }: ScopeTabProps) {
 												<p className="text-[11px] text-muted-foreground">{dir.description}</p>
 											</div>
 										</TableCell>
-										<TableCell className="text-right font-mono text-xs tabular-nums">
+										<TableCell className="text-right font-mono text-xs tabular-nums whitespace-nowrap">
 											{dir.includedFiles}
 										</TableCell>
-										<TableCell className="text-right font-mono text-xs tabular-nums">
+										<TableCell className="text-right font-mono text-xs tabular-nums whitespace-nowrap">
 											{dir.includedFormatted}
 										</TableCell>
 										<TableCell className="text-right">

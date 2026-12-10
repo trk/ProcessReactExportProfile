@@ -96,32 +96,34 @@ export function ModulesTab({ plan, setPlan, audit }: ModulesTabProps) {
 											)}
 										</div>
 									</TableCell>
-									<TableCell>
-										<Fields.SegmentedFieldControl
-											controlType="segmented"
-											id={`rpe-module-mode-${mod.dir}`}
-											name={`module_mode_${mod.dir}`}
-											label={t('builder.ariaModuleMode', { module: mod.dir }, 'Source mode for {module}')}
-											inlinePortal
-											value={mode}
-											onValueChange={(_name: string, value: unknown) => {
-												if (typeof value === 'string' && value !== '') {
-													setPlan((prev) => ({
-														...prev,
-														moduleSourceOverrides: {
-															...prev.moduleSourceOverrides,
-															[mod.dir]: value as PackagingMode,
-														},
-													}));
-												}
-											}}
-											options={[
-												{ value: 'slim', label: t('builder.moduleSlim', 'Slim') },
-												{ value: 'full', label: t('builder.moduleFull', 'Full') },
-											]}
-										/>
+									<TableCell className="whitespace-nowrap">
+										<div className="inline-flex min-w-max">
+											<Fields.SegmentedFieldControl
+												controlType="segmented"
+												id={`rpe-module-mode-${mod.dir}`}
+												name={`module_mode_${mod.dir}`}
+												label={t('builder.ariaModuleMode', { module: mod.dir }, 'Source mode for {module}')}
+												inlinePortal
+												value={mode}
+												onValueChange={(_name: string, value: unknown) => {
+													if (typeof value === 'string' && value !== '') {
+														setPlan((prev) => ({
+															...prev,
+															moduleSourceOverrides: {
+																...prev.moduleSourceOverrides,
+																[mod.dir]: value as PackagingMode,
+															},
+														}));
+													}
+												}}
+												options={[
+													{ value: 'slim', label: t('builder.moduleSlim', 'Slim') },
+													{ value: 'full', label: t('builder.moduleFull', 'Full') },
+												]}
+											/>
+										</div>
 									</TableCell>
-									<TableCell className="text-right font-mono text-xs tabular-nums">
+									<TableCell className="text-right font-mono text-xs tabular-nums whitespace-nowrap">
 										{mode === 'full' ? formatBytes(mod.slimBytes + mod.skippedBytes) : mod.slimFormatted}
 									</TableCell>
 									<TableCell className="text-right">

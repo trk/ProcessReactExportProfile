@@ -31,7 +31,8 @@ interface IdentityTabProps {
 	uploadError: string;
 	activePreviewUrl: string;
 	canRun: boolean;
-	fileInputRef: React.RefObject<HTMLInputElement | null>;
+	screenshotResetKey: number;
+	onResetScreenshotControl: () => void;
 	onUploadScreenshot: (file: File | null) => Promise<void>;
 }
 
@@ -46,7 +47,8 @@ export function IdentityTab({
 	uploadError,
 	activePreviewUrl,
 	canRun,
-	fileInputRef,
+	screenshotResetKey,
+	onResetScreenshotControl,
 	onUploadScreenshot,
 }: IdentityTabProps) {
 	const { t } = useTranslations('ProcessReactExportProfile');
@@ -66,11 +68,17 @@ export function IdentityTab({
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<div className="space-y-1.5">
 						<Label htmlFor="rpe-profile-name">{t('builder.fieldName', 'Profile Slug')}</Label>
-						<Input
-							id="rpe-profile-name"
+						<Fields.SchemaField
+							field={{
+								id: 'rpe-profile-name',
+								name: 'rpe_profile_name',
+								type: 'slug',
+								label: '',
+							}}
 							value={plan.name}
-							onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-								setPlan((prev) => ({ ...prev, name: e.target.value }))
+							suppressInlineSettings={true}
+							onChange={(nextVal: unknown) =>
+								setPlan((prev) => ({ ...prev, name: String(nextVal ?? '') }))
 							}
 						/>
 						<p className="font-mono text-[11px] text-muted-foreground">
@@ -103,7 +111,7 @@ export function IdentityTab({
 				</div>
 
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-					<div className="space-y-1.5 sm:col-span-4">
+					<div className="space-y-1.5 sm:col-span-3">
 						<Label htmlFor="rpe-profile-version">{t('builder.fieldVersion', 'Version')}</Label>
 						<Input
 							id="rpe-profile-version"
@@ -114,7 +122,7 @@ export function IdentityTab({
 						/>
 					</div>
 
-					<div className="space-y-1.5 sm:col-span-8">
+					<div className="space-y-1.5 sm:col-span-9">
 						<span className="block text-xs font-medium leading-none text-foreground">
 							{t('builder.fieldTarget', 'Output Target')}
 						</span>
@@ -134,19 +142,19 @@ export function IdentityTab({
 							options={[
 								{
 									value: 'both',
-									label: t('builder.targetBoth', 'Directory + ZIP Archive'),
+									label: t('builder.targetBoth', 'Dir + ZIP'),
 									icon: 'package-export',
 								},
 								{
 									value: 'directory',
-									label: t('builder.targetDirectory', 'Server Directory Only'),
+									label: t('builder.targetDirectory', 'Directory'),
 									icon: 'folder',
 								},
 								...(audit.environment.zipExtensionAvailable
 									? [
 											{
 												value: 'zip',
-												label: t('builder.targetZip', 'ZIP Archive Only'),
+												label: t('builder.targetZip', 'ZIP Only'),
 												icon: 'file-zip',
 											},
 										]
@@ -165,30 +173,30 @@ export function IdentityTab({
 						<p className="text-xs text-muted-foreground">
 							{t('builder.screenshotHint', 'PNG, JPG, WEBP or GIF up to 5 MB. Recommended >= 760px wide.')}
 						</p>
-						<input
-							ref={fileInputRef}
-							id="rpe-screenshot-file"
-							type="file"
-							accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif"
-							className="sr-only"
-							disabled={!canRun || uploadingShot}
-							onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-								const chosen = e.target.files?.[0] || null;
-								void onUploadScreenshot(chosen);
-							}}
-						/>
-						<div className="flex items-center gap-2">
-							<Button
-								variant="outline"
-								size="sm"
-								icon="upload"
-								disabled={!canRun || uploadingShot}
-								onClick={() => fileInputRef.current?.click()}
-							>
-								{uploadingShot
+						<div
+							aria-label={
+								uploadingShot
 									? t('builder.uploadingScreenshotBtn', 'Uploading...')
-									: t('builder.uploadScreenshotBtn', 'Choose Screenshot')}
-							</Button>
+									: t('builder.uploadScreenshotBtn', 'Choose Screenshot')
+							}
+						>
+							<Fields.ImageFieldControl
+								key={screenshotResetKey}
+								id="rpe-screenshot-file"
+								name="rpe_screenshot_file"
+								controlType="image"
+								maxFiles={1}
+								extensions={['png', 'jpg', 'jpeg', 'webp', 'gif']}
+								disabled={!canRun || uploadingShot}
+								onQueuedFilesChange={(files: File[]) => {
+									const chosen = files[0] ?? null;
+									if (chosen) {
+										void onUploadScreenshot(chosen);
+									}
+								}}
+							/>
+						</div>
+						<div className="flex items-center gap-2">
 							{(plan.screenshotPath || screenshotPreview) && (
 								<Button
 									variant="ghost"
@@ -198,9 +206,7 @@ export function IdentityTab({
 										setPlan((prev) => ({ ...prev, screenshotPath: '', preserveExistingScreenshot: false }));
 										setScreenshotPreview('');
 										setErroredUrl(null);
-										if (fileInputRef.current) {
-											fileInputRef.current.value = '';
-										}
+										onResetScreenshotControl();
 									}}
 								>
 									{t('builder.clearScreenshot', 'Remove')}
@@ -225,14 +231,17 @@ export function IdentityTab({
 							{plan.summary || '—'}
 						</p>
 						{safePreviewUrl !== '' && erroredUrl !== safePreviewUrl ? (
-							<img
-								src={safePreviewUrl}
-								alt={plan.title || dirNamePreview}
-								onError={() => {
-									setErroredUrl(safePreviewUrl);
-								}}
-								className="block max-h-48 w-full rounded border border-border object-cover"
-							/>
+							<div className="aspect-[16/10] max-h-48 w-full overflow-hidden rounded border border-border bg-muted/20">
+								<img
+									data-rpe-preview-img=""
+									src={safePreviewUrl}
+									alt={plan.title || dirNamePreview}
+									onError={() => {
+										setErroredUrl(safePreviewUrl);
+									}}
+									className="block size-full object-cover object-top"
+								/>
+							</div>
 						) : (
 							<div className="flex h-24 items-center justify-center rounded border border-dashed border-border text-[11px] text-muted-foreground">
 								{t('profiles.noScreenshot', 'No installer screenshot attached')}
