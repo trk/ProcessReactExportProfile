@@ -293,7 +293,8 @@ class FileArchiver extends Wire
 	 */
 	public function copyChunk(array $entries, string $targetDir, int $offset, int $batchSize = 250): array
 	{
-		if (!is_dir($targetDir) && !@mkdir($targetDir, 0755, true) && !is_dir($targetDir)) {
+		$files = $this->wire()->files;
+		if (!is_dir($targetDir) && !$files->mkdir($targetDir, true) && !is_dir($targetDir)) {
 			return [
 				'copied' => 0,
 				'nextOffset' => max(0, $offset),
@@ -328,7 +329,7 @@ class FileArchiver extends Wire
 
 			$destPath = $targetRoot . str_replace('/', DIRECTORY_SEPARATOR, $destRel);
 			$destDir = dirname($destPath);
-			if (!is_dir($destDir) && !@mkdir($destDir, 0755, true) && !is_dir($destDir)) {
+			if (!is_dir($destDir) && !$files->mkdir($destDir, true) && !is_dir($destDir)) {
 				$errors[] = "Failed to create directory: {$destDir}";
 				continue;
 			}
@@ -468,11 +469,13 @@ class FileArchiver extends Wire
 			];
 		}
 
-		if (is_file($zipFilePath)) {
-			@unlink($zipFilePath);
+		$files = $this->wire()->files;
+		$zipDir = dirname($zipFilePath);
+		if (is_file($zipFilePath) && !is_link($zipFilePath)) {
+			$files->unlink($zipFilePath, $zipDir);
 		}
 		if (!@rename($tmpZip, $zipFilePath)) {
-			@unlink($tmpZip);
+			$files->unlink($tmpZip, $zipDir);
 
 			return [
 				'ok' => false,

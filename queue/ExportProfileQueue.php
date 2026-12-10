@@ -25,6 +25,9 @@ class ExportProfileQueue extends Queue
 		if (!$pw instanceof ProcessWire) {
 			throw new \RuntimeException('ProcessWire runtime is not booted for ExportProfileQueue.');
 		}
+		if ((bool) $pw->config->demo) {
+			return;
+		}
 		if ($pw->modules->isInstalled('ProcessReactExportProfile')) {
 			$pw->modules->getModule('ProcessReactExportProfile', ['noPermissionCheck' => true]);
 		}

@@ -47,8 +47,8 @@ class DatabaseExporter extends Wire
 
 		$installDir = rtrim($installDir, '/\\') . '/';
 		$sqlFile = $installDir . 'install.sql';
-		if (is_file($sqlFile)) {
-			unlink($sqlFile);
+		if (is_file($sqlFile) && !is_link($sqlFile)) {
+			$wire->files->unlink($sqlFile, $installDir);
 		}
 
 		$extras = $plan->extras;

@@ -128,6 +128,9 @@ class PresetStore extends Wire
 	public function savePreset(string $slug, string $label, string $description, array $planData): array
 	{
 		$clean = self::normalizeSlug($slug);
+		if ((bool) $this->wire()->config->demo) {
+			return ['ok' => false, 'slug' => $clean, 'path' => '', 'error' => 'Preset mutations are disabled in demo mode.'];
+		}
 		if (!self::isValidSlug($clean)) {
 			return ['ok' => false, 'slug' => '', 'path' => '', 'error' => $this->_('Invalid preset slug. Use lowercase alphanumeric characters and hyphens.')];
 		}
@@ -136,7 +139,7 @@ class PresetStore extends Wire
 		}
 
 		$dir = $this->getProfilesDir();
-		if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+		if (!is_dir($dir) && !$this->wire()->files->mkdir($dir, true) && !is_dir($dir)) {
 			return ['ok' => false, 'slug' => $clean, 'path' => '', 'error' => $this->_('Unable to create site/profiles directory.')];
 		}
 
@@ -160,7 +163,7 @@ class PresetStore extends Wire
 		];
 
 		$encoded = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-		if (!is_string($encoded) || !ProfileRepository::writeFileAtomically($targetPath, $encoded . "\n")) {
+		if (!is_string($encoded) || !ProfileRepository::writeFileAtomically($targetPath, $encoded . "\n", $this->wire()->files)) {
 			return ['ok' => false, 'slug' => $clean, 'path' => '', 'error' => $this->_('Failed to write preset file.')];
 		}
 
@@ -172,6 +175,9 @@ class PresetStore extends Wire
 	 */
 	public function deletePreset(string $slug): bool
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return false;
+		}
 		$clean = self::normalizeSlug($slug);
 		if (!self::isValidSlug($clean) || in_array($clean, self::BUILT_IN_SLUGS, true)) {
 			return false;
@@ -191,7 +197,7 @@ class PresetStore extends Wire
 			return false;
 		}
 
-		return @unlink($realFile);
+		return $this->wire()->files->unlink($realFile, $realDir);
 	}
 
 	public static function normalizeSlug(string $raw): string

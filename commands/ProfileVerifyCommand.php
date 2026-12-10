@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Totoglu\ProcessReactExportProfile\Commands;
 
+use Laravel\Prompts\Prompt;
 use ProcessWire\ProcessWire;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -33,7 +34,7 @@ final class ProfileVerifyCommand extends Command
 
 	protected function execute(InputInterface $input, OutputInterface $output): int
 	{
-		\Laravel\Prompts\Prompt::setOutput($output);
+		Prompt::setOutput($output);
 		$asJson = (bool) $input->getOption('json');
 
 		$pw = ProcessWire::getCurrentInstance();

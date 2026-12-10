@@ -171,7 +171,7 @@ class ProcessReactExportProfile extends ProcessReact
 	 */
 	public function ___executeAction(): string
 	{
-		$method = strtoupper(trim(self::scalarString($_SERVER['REQUEST_METHOD'] ?? 'GET', 'GET')));
+		$method = strtoupper(trim($this->wire()->input->requestMethod()));
 		if ($method !== 'POST') {
 			$wire = $this->wire();
 			$isInertia = self::scalarString($_SERVER['HTTP_X_INERTIA'] ?? null) !== '';
@@ -213,7 +213,7 @@ class ProcessReactExportProfile extends ProcessReact
 
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Profile exports are disabled in demo mode.')], 403);
 		}
-		if (strtoupper(trim(self::scalarString($_SERVER['REQUEST_METHOD'] ?? 'GET', 'GET'))) !== 'POST') {
+		if (strtoupper(trim($wire->input->requestMethod())) !== 'POST') {
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('POST request required.')], 405);
 		}
 
@@ -254,7 +254,7 @@ class ProcessReactExportProfile extends ProcessReact
 					'jobId' => $state['jobId'] ?? '',
 				]);
 
-				return $this->jsonResponse(['ok' => true, 'job' => $state]);
+				return $this->jsonResponse(['ok' => true, 'job' => $runtime->redactPathsForNonSuperuser($state, $this->isSuperuser())]);
 			}
 
 			if ($op === 'step') {
@@ -276,7 +276,7 @@ class ProcessReactExportProfile extends ProcessReact
 					]);
 				}
 
-				return $this->jsonResponse(['ok' => true, 'job' => $state]);
+				return $this->jsonResponse(['ok' => true, 'job' => $runtime->redactPathsForNonSuperuser($state, $this->isSuperuser())]);
 			}
 
 			if ($op === 'status') {
@@ -295,7 +295,7 @@ class ProcessReactExportProfile extends ProcessReact
 					return $this->jsonResponse(['ok' => false, 'error' => $this->_('Export job not found.')], 404);
 				}
 
-				return $this->jsonResponse(['ok' => true, 'job' => $state]);
+				return $this->jsonResponse(['ok' => true, 'job' => $runtime->redactPathsForNonSuperuser($state, $this->isSuperuser())]);
 			}
 		} catch (WirePermissionException $e) {
 			$runtime->audit('profile.chunk', 'denied_privilege', ['op' => $op, 'message' => $e->getMessage()]);
@@ -303,8 +303,9 @@ class ProcessReactExportProfile extends ProcessReact
 			return $this->jsonResponse(['ok' => false, 'error' => $e->getMessage()], 403);
 		} catch (\Throwable $e) {
 			$runtime->audit('profile.chunk', 'error', ['op' => $op, 'error' => $e->getMessage()]);
+			$safeError = $runtime->redactPathsForNonSuperuser(['error' => $e->getMessage()], $this->isSuperuser())['error'] ?? $e->getMessage();
 
-			return $this->jsonResponse(['ok' => false, 'error' => $e->getMessage()], 400);
+			return $this->jsonResponse(['ok' => false, 'error' => self::scalarString($safeError)], 400);
 		}
 
 		return $this->jsonResponse(['ok' => false, 'error' => $this->_('Unsupported chunk operation.')], 400);
@@ -327,7 +328,7 @@ class ProcessReactExportProfile extends ProcessReact
 
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('File uploads are disabled in demo mode.')], 403);
 		}
-		if (strtoupper(trim(self::scalarString($_SERVER['REQUEST_METHOD'] ?? 'GET', 'GET'))) !== 'POST') {
+		if (strtoupper(trim($this->wire()->input->requestMethod())) !== 'POST') {
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('POST request required.')], 405);
 		}
 
@@ -342,31 +343,67 @@ class ProcessReactExportProfile extends ProcessReact
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Invalid or missing CSRF token.')], 403);
 		}
 
-		$file = $_FILES['screenshot'] ?? null;
-		if (!is_array($file) || (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+		$repo = $runtime->repository();
+		$repo->ensureDirectories();
+		$repo->pruneStaleArtifacts();
+		$uploadsDir = $repo->getUploadsPath();
+		$files = $this->wire()->files;
+
+		$uploader = new class('screenshot') extends WireUpload {
+			/**
+			 * Allow non-HTTP CLI test fixtures to use safe file copy while HTTP requests
+			 * strictly enforce native `move_uploaded_file()` through `WireUpload`.
+			 *
+			 * @param string $tmp_name
+			 * @param string $filename
+			 * @param bool $ajax
+			 * @return string|array<mixed>|bool
+			 */
+			protected function saveUpload($tmp_name, $filename, $ajax = false)
+			{
+				if (PHP_SAPI === 'cli' && !$ajax && !is_uploaded_file($tmp_name)) {
+					if ($tmp_name === '' || !is_file($tmp_name) || is_link($tmp_name)) {
+						return false;
+					}
+
+					return parent::saveUpload($tmp_name, $filename, true);
+				}
+
+				return parent::saveUpload($tmp_name, $filename, $ajax);
+			}
+		};
+		$this->wire()->wire($uploader);
+		$uploader->setMaxFiles(1);
+		$uploader->setMaxFileSize(self::MAX_SCREENSHOT_BYTES);
+		$uploader->setOverwrite(false);
+		$uploader->setDestinationPath($uploadsDir);
+		$uploader->setValidExtensions(['png', 'jpg', 'jpeg', 'webp', 'gif']);
+
+		$uploaded = $uploader->execute();
+		if (!is_array($uploaded) || $uploaded === []) {
+			$errors = $uploader->getErrors(true);
+			$detail = is_array($errors) && isset($errors[0]) && is_string($errors[0]) ? trim($errors[0]) : '';
+
+			return $this->jsonResponse([
+				'ok' => false,
+				'error' => $detail !== '' ? $detail : $this->_('Please select a valid screenshot image.'),
+			], 400);
+		}
+
+		$uploadedName = basename((string) $uploaded[0]);
+		$uploadedPath = $uploadsDir . $uploadedName;
+		if (!is_file($uploadedPath) || is_link($uploadedPath)) {
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Please select a valid screenshot image.')], 400);
 		}
 
-		$tmpName = (string) ($file['tmp_name'] ?? '');
-		$origName = (string) ($file['name'] ?? '');
-		$size = (int) ($file['size'] ?? 0);
+		$diskSize = (int) (@filesize($uploadedPath) ?: 0);
+		if ($diskSize <= 0 || $diskSize > self::MAX_SCREENSHOT_BYTES) {
+			$files->unlink($uploadedPath, $uploadsDir);
 
-		$isCli = PHP_SAPI === 'cli';
-		$isUploaded = $tmpName !== '' && is_uploaded_file($tmpName);
-		if ($tmpName === '' || (!$isUploaded && !($isCli && is_file($tmpName) && !is_link($tmpName)))) {
-			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Uploaded screenshot file is unreadable.')], 400);
-		}
-		$diskSize = (int) (@filesize($tmpName) ?: 0);
-		if ($size <= 0 || $size > self::MAX_SCREENSHOT_BYTES || $diskSize <= 0 || $diskSize > self::MAX_SCREENSHOT_BYTES) {
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Screenshot must be under 5 MB.')], 400);
 		}
 
-		$ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
-		if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp', 'gif'], true)) {
-			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Unsupported image extension. Allowed: PNG, JPG, WEBP, GIF.')], 400);
-		}
-
-		$imageInfo = @getimagesize($tmpName);
+		$imageInfo = @getimagesize($uploadedPath);
 		$imageType = is_array($imageInfo) ? (int) $imageInfo[2] : 0;
 		$canonicalExt = match ($imageType) {
 			IMAGETYPE_PNG => 'png',
@@ -376,17 +413,16 @@ class ProcessReactExportProfile extends ProcessReact
 			default => '',
 		};
 		if (!is_array($imageInfo) || $canonicalExt === '') {
+			$files->unlink($uploadedPath, $uploadsDir);
+
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Uploaded file is not a valid image.')], 400);
 		}
 
-		$repo = $runtime->repository();
-		$repo->ensureDirectories();
-		$repo->pruneStaleArtifacts();
 		$destFilename = 'shot_' . bin2hex(random_bytes(8)) . '.' . $canonicalExt;
-		$destPath = $repo->getUploadsPath() . $destFilename;
+		$destPath = $uploadsDir . $destFilename;
+		if (!$files->rename($uploadedPath, $destPath, ['limitPath' => $uploadsDir]) || !is_file($destPath)) {
+			$files->unlink($uploadedPath, $uploadsDir);
 
-		$moved = $isUploaded ? @move_uploaded_file($tmpName, $destPath) : ($isCli ? @copy($tmpName, $destPath) : false);
-		if (!$moved || !is_file($destPath)) {
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Failed to store uploaded screenshot.')], 500);
 		}
 
@@ -394,13 +430,13 @@ class ProcessReactExportProfile extends ProcessReact
 		// null when no FileValidator handles a format (e.g. webp) and false only when a validator rejects it.
 		$validationResult = $this->wire()->sanitizer->validateFile($destPath);
 		if ($validationResult === false) {
-			unlink($destPath);
+			$files->unlink($destPath, $uploadsDir);
 			$runtime->audit('profile.upload_screenshot', 'failed_validation', ['ext' => $canonicalExt]);
 
 			return $this->jsonResponse(['ok' => false, 'error' => $this->_('Screenshot failed file security validation.')], 400);
 		}
 
-		$runtime->audit('profile.upload_screenshot', 'ok', ['file' => $destFilename, 'bytes' => $size]);
+		$runtime->audit('profile.upload_screenshot', 'ok', ['file' => $destFilename, 'bytes' => $diskSize]);
 
 		return $this->jsonResponse([
 			'ok' => true,
@@ -672,6 +708,11 @@ class ProcessReactExportProfile extends ProcessReact
 				'savePreset' => $d($this->_('Save as Preset')),
 				'presetNamePlaceholder' => $d($this->_('Preset slug (e.g. agency-starter)')),
 				'presetLabelPlaceholder' => $d($this->_('Display title')),
+				'tabIdentity' => $d($this->_('1. Identity')),
+				'tabScope' => $d($this->_('2. Scope')),
+				'tabModules' => $d($this->_('3. Modules')),
+				'tabDatabase' => $d($this->_('4. Database')),
+				'tabConfig' => $d($this->_('5. Config')),
 				'secIdentity' => $d($this->_('1. Identity & Installer Preview')),
 				'secScope' => $d($this->_('2. Site Scope & Exclusions')),
 				'secModules' => $d($this->_('3. Modules & Packaging')),
@@ -683,9 +724,9 @@ class ProcessReactExportProfile extends ProcessReact
 				'fieldSummary' => $d($this->_('Summary')),
 				'fieldVersion' => $d($this->_('Version')),
 				'fieldTarget' => $d($this->_('Output Target')),
-				'targetBoth' => $d($this->_('Directory + ZIP Archive')),
-				'targetDirectory' => $d($this->_('Server Directory Only')),
-				'targetZip' => $d($this->_('ZIP Archive Only')),
+				'targetBoth' => $d($this->_('Dir + ZIP')),
+				'targetDirectory' => $d($this->_('Directory')),
+				'targetZip' => $d($this->_('ZIP Only')),
 				'screenshotLabel' => $d($this->_('Installer Screenshot (Optional)')),
 				'screenshotHint' => $d($this->_('PNG, JPG, WEBP or GIF up to 5 MB. Recommended >= 760px wide.')),
 				'uploadScreenshotBtn' => $d($this->_('Choose Screenshot')),
@@ -745,8 +786,8 @@ class ProcessReactExportProfile extends ProcessReact
 				'categoryModule' => $d($this->_('Module')),
 				'categoryOperational' => $d($this->_('Operational')),
 				'categoryTestArtifact' => $d($this->_('Test Artifact')),
-				'policyData' => $d($this->_('Schema + Data')),
-				'policySchemaOnly' => $d($this->_('Schema Only')),
+				'policyData' => $d($this->_('Data')),
+				'policySchemaOnly' => $d($this->_('Schema')),
 				'policyExclude' => $d($this->_('Exclude')),
 				'secretsHeading' => $d($this->_('Detected Secrets & Credentials')),
 				'secretsEmpty' => $d($this->_('No exposed secrets detected across config, modules, or contributor records.')),
@@ -819,7 +860,7 @@ class ProcessReactExportProfile extends ProcessReact
 			if ($cleanName === '' || ctype_digit($cleanName)) {
 				continue;
 			}
-			$existing = $permissions->get($cleanName);
+			$existing = $permissions->get('name=' . $sanitizer->selectorValue($cleanName));
 			if (!$existing || !$existing->id || (string) $existing->name !== $cleanName) {
 				$perm = $permissions->add($cleanName);
 				$perm->title = (string) $permTitle;
@@ -1231,8 +1272,8 @@ class ProcessReactExportProfile extends ProcessReact
 							$status = (string) ($profile['verificationStatus'] ?? 'unverified');
 							$items[] = [
 								'id' => 'prof-' . (string) $profile['slug'],
-								'title' => (string) $profile['title'],
-								'subtitle' => sprintf('%s • %s', (string) $profile['dirName'], (string) $profile['totalFormatted']),
+								'title' => mb_strimwidth((string) $profile['title'], 0, 42, '…'),
+								'subtitle' => sprintf('%s • %s', mb_strimwidth((string) $profile['dirName'], 0, 28, '…'), (string) $profile['totalFormatted']),
 								'badge' => strtoupper($status),
 								'badgeVariant' => $status === 'verified' ? 'success' : ($status === 'failed' ? 'danger' : 'warning'),
 								'icon' => 'archive',
@@ -1243,7 +1284,7 @@ class ProcessReactExportProfile extends ProcessReact
 						return [
 							'status' => [
 								'label' => is_array($latest)
-									? sprintf($this->_('Latest: %s'), (string) $latest['dirName'])
+									? sprintf($this->_('Latest: %s'), mb_strimwidth((string) $latest['dirName'], 0, 22, '…'))
 									: $this->_('Ready for Export'),
 								'tone' => 'primary',
 								'detail' => sprintf($this->_('%d preset(s)'), count($presets)),
@@ -1273,7 +1314,7 @@ class ProcessReactExportProfile extends ProcessReact
 	private function userHasAccess(string $permission): bool
 	{
 		$user = $this->wire()->user;
-		if (!$user instanceof User || $user->isGuest() || !$user->isLoggedin()) {
+		if ($user->isGuest() || !$user->isLoggedin()) {
 			return false;
 		}
 		if ($user->isSuperuser()) {
@@ -1287,7 +1328,7 @@ class ProcessReactExportProfile extends ProcessReact
 	{
 		$user = $this->wire()->user;
 
-		return $user instanceof User && $user->isLoggedin() && $user->isSuperuser();
+		return $user->isLoggedin() && $user->isSuperuser();
 	}
 
 	private function isDemoMode(): bool
@@ -1347,7 +1388,7 @@ class ProcessReactExportProfile extends ProcessReact
 	protected function extractRequestPayload(): array
 	{
 		$this->lastPayloadError = null;
-		$method = strtoupper(trim(self::scalarString($_SERVER['REQUEST_METHOD'] ?? 'GET', 'GET')));
+		$method = strtoupper(trim($this->wire()->input->requestMethod()));
 		if ($method !== 'POST') {
 			return [];
 		}
@@ -1430,7 +1471,7 @@ class ProcessReactExportProfile extends ProcessReact
 			http_response_code($statusCode);
 			header('Content-Type: application/json; charset=utf-8');
 			header('X-Content-Type-Options: nosniff');
-			header('Cache-Control: no-store');
+			header('Cache-Control: private, no-store');
 		}
 
 		$encoded = json_encode(

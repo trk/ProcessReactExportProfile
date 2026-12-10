@@ -6,7 +6,6 @@ namespace Totoglu\ProcessReactExportProfile;
 
 use ProcessWire\ProcessReactExportProfile;
 use ProcessWire\ProcessWire;
-use ProcessWire\User;
 use ProcessWire\Wire;
 use Totoglu\Console\Queue\QueueManager;
 use Totoglu\ProcessReactExportProfile\Contributor\ContributorCollector;
@@ -198,10 +197,12 @@ class ExportProfileRuntime extends Wire
 		$report = $this->auditor()->audit($activeRules, null, $discoveryWarnings);
 		$report['contributorDiscoveryWarnings'] = $discoveryWarnings;
 
-		try {
-			$cache->save(self::AUDIT_CACHE_KEY, $report, self::AUDIT_CACHE_TTL);
-		} catch (\Throwable) {
-			// Cache write failure is non-fatal
+		if (!(bool) $this->wire()->config->demo) {
+			try {
+				$cache->save(self::AUDIT_CACHE_KEY, $report, self::AUDIT_CACHE_TTL);
+			} catch (\Throwable) {
+				// Cache write failure is non-fatal
+			}
 		}
 
 		return $report;
@@ -212,6 +213,9 @@ class ExportProfileRuntime extends Wire
 	 */
 	public function invalidateAuditCache(): void
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return;
+		}
 		try {
 			$this->wire()->cache->delete(self::AUDIT_CACHE_KEY);
 		} catch (\Throwable) {
@@ -274,7 +278,7 @@ class ExportProfileRuntime extends Wire
 
 		$verification = $this->verifier()->verify($dirPath, $zipPath, $secretNeedles);
 
-		if ($persistMetadata) {
+		if ($persistMetadata && !(bool) $this->wire()->config->demo) {
 			$repo->withSlugLock($cleanSlug, static function () use ($repo, $cleanSlug, $dirName, $summary, $verification): void {
 				$existingManifest = $repo->readManifest($cleanSlug);
 				if ($existingManifest === null) {
@@ -373,6 +377,14 @@ class ExportProfileRuntime extends Wire
 	 */
 	public function dispatchQueueExport(ExportPlan $plan, bool $allowCustomFinishPhp = false): array
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return [
+				'ok' => false,
+				'jobId' => 0,
+				'message' => 'Profile export is disabled in demo mode.',
+			];
+		}
+
 		if (!$this->isConsoleQueueAvailable()) {
 			return [
 				'ok' => false,
@@ -387,7 +399,7 @@ class ExportProfileRuntime extends Wire
 		$queueJobId = $manager->push(ExportProfileQueue::class, [
 			'plan' => $plan->toArray(),
 			'allowCustomFinishPhp' => $allowCustomFinishPhp,
-			'requestedBy' => $wire->user instanceof User ? $wire->user->name : 'cli',
+			'requestedBy' => $wire->user->name,
 		]);
 
 		$this->audit('profile.queue', 'queued', [
@@ -520,10 +532,13 @@ class ExportProfileRuntime extends Wire
 	 */
 	public function audit(string $action, string $outcome, array $context = []): void
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return;
+		}
 		try {
 			$wire = $this->wire();
 			$user = $wire->user;
-			$actor = $user instanceof User ? sprintf('%s#%d', $user->name, (int) $user->id) : 'cli';
+			$actor = sprintf('%s#%d', $user->name, (int) $user->id);
 			$ctxJson = json_encode($context, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 			$wire->log->save(
 				self::AUDIT_LOG_CHANNEL,

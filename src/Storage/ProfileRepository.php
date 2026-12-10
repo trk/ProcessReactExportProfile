@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Totoglu\ProcessReactExportProfile\Storage;
 
+use ProcessWire\ProcessWire;
 use ProcessWire\Wire;
+use ProcessWire\WireFileTools;
 use Totoglu\ProcessReactExportProfile\Engine\PreflightAuditor;
 use Totoglu\ProcessReactExportProfile\Plan\ExportPlan;
 
@@ -48,9 +50,13 @@ class ProfileRepository extends Wire
 
 	public function ensureDirectories(): bool
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return false;
+		}
 		$base = $this->getBasePath();
+		$files = $this->wire()->files;
 		foreach ([$base, $this->getJobsPath(), $this->getUploadsPath(), $this->getLocksPath()] as $dir) {
-			if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+			if (!is_dir($dir) && !$files->mkdir($dir, true) && !is_dir($dir)) {
 				return false;
 			}
 		}
@@ -61,26 +67,34 @@ class ProfileRepository extends Wire
 	/**
 	 * Atomically write contents to `$path` via a sibling temporary file + `rename()`, rejecting symlinks.
 	 */
-	public static function writeFileAtomically(string $path, string $contents): bool
+	public static function writeFileAtomically(string $path, string $contents, ?WireFileTools $files = null): bool
 	{
 		if (is_link($path)) {
 			return false;
 		}
+		if ($files === null) {
+			$pw = ProcessWire::getCurrentInstance();
+			if (!$pw instanceof ProcessWire) {
+				return false;
+			}
+			$files = $pw->files;
+		}
 		$dir = dirname($path);
-		if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+		if (!is_dir($dir) && !$files->mkdir($dir, true) && !is_dir($dir)) {
 			return false;
 		}
 
-		$tmp = $dir . DIRECTORY_SEPARATOR . '.' . basename($path) . '.tmp.' . bin2hex(random_bytes(6));
+		$limitDir = realpath($dir) ?: $dir;
+		$tmp = $limitDir . DIRECTORY_SEPARATOR . '.' . basename($path) . '.tmp.' . bin2hex(random_bytes(6));
 		if (@file_put_contents($tmp, $contents, LOCK_EX) === false) {
-			@unlink($tmp);
+			$files->unlink($tmp, $limitDir);
 
 			return false;
 		}
 		@chmod($tmp, 0644);
 
 		if (!@rename($tmp, $path)) {
-			@unlink($tmp);
+			$files->unlink($tmp, $limitDir);
 
 			return false;
 		}
@@ -97,6 +111,9 @@ class ProfileRepository extends Wire
 	 */
 	public function withLock(string $lockName, callable $callback): mixed
 	{
+		if ((bool) $this->wire()->config->demo) {
+			throw new \RuntimeException('Profile mutations are disabled in demo mode.');
+		}
 		$this->ensureDirectories();
 		$safe = preg_replace('/[^a-zA-Z0-9._-]/', '_', $lockName) ?? 'lock';
 		if ($safe === '') {
@@ -293,6 +310,9 @@ class ProfileRepository extends Wire
 	 */
 	public function writeMetadata(string $slug, array $manifest, array $planArray, bool $hasDirectory): void
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return;
+		}
 		$cleanSlug = ExportPlan::normalizeProfileSlug($slug);
 		if ($cleanSlug === '') {
 			return;
@@ -303,12 +323,13 @@ class ProfileRepository extends Wire
 		$manifestJson = json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 		$planJson = json_encode($planArray, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
+		$files = $this->wire()->files;
 		if ($hasDirectory && is_dir($base . $dirName)) {
 			if (is_string($manifestJson)) {
-				self::writeFileAtomically($base . $dirName . '/manifest.json', $manifestJson . "\n");
+				self::writeFileAtomically($base . $dirName . '/manifest.json', $manifestJson . "\n", $files);
 			}
 			if (is_string($planJson)) {
-				self::writeFileAtomically($base . $dirName . '/export-plan.json', $planJson . "\n");
+				self::writeFileAtomically($base . $dirName . '/export-plan.json', $planJson . "\n", $files);
 			}
 		}
 
@@ -319,7 +340,7 @@ class ProfileRepository extends Wire
 		];
 		$sidecarJson = json_encode($sidecar, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 		if (is_string($sidecarJson)) {
-			self::writeFileAtomically($base . '.' . $dirName . '.meta.json', $sidecarJson . "\n");
+			self::writeFileAtomically($base . '.' . $dirName . '.meta.json', $sidecarJson . "\n", $files);
 		}
 	}
 
@@ -476,6 +497,9 @@ class ProfileRepository extends Wire
 	 */
 	public function saveSidecarPreview(string $slug, string $sourceImagePath): void
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return;
+		}
 		$cleanSlug = ExportPlan::normalizeProfileSlug($slug);
 		if ($cleanSlug === '' || !is_file($sourceImagePath) || is_link($sourceImagePath)) {
 			return;
@@ -487,10 +511,11 @@ class ProfileRepository extends Wire
 		}
 
 		$base = $this->getBasePath();
+		$files = $this->wire()->files;
 		foreach (['png', 'jpg', 'jpeg', 'webp', 'gif'] as $oldExt) {
 			$old = $base . '.site-' . $cleanSlug . '.preview.' . $oldExt;
-			if (is_file($old)) {
-				@unlink($old);
+			if (is_file($old) && !is_link($old)) {
+				$files->unlink($old, $base);
 			}
 		}
 
@@ -502,6 +527,9 @@ class ProfileRepository extends Wire
 	 */
 	public function deleteProfile(string $slug): bool
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return false;
+		}
 		$cleanSlug = ExportPlan::normalizeProfileSlug($slug);
 		if ($cleanSlug === '') {
 			return false;
@@ -511,6 +539,9 @@ class ProfileRepository extends Wire
 			$deletedAny = false;
 			$dirName = 'site-' . $cleanSlug;
 			$base = $this->getBasePath();
+			$realBase = realpath($base) ?: $base;
+			$basePrefix = rtrim($realBase, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+			$files = $this->wire()->files;
 
 			$dirPath = $this->resolveProfileDirPath($cleanSlug);
 			if ($dirPath !== null && $this->recursiveRemoveDir($dirPath)) {
@@ -518,26 +549,29 @@ class ProfileRepository extends Wire
 			}
 
 			$zipPath = $this->resolveZipDownloadPath($cleanSlug);
-			if ($zipPath !== null && @unlink($zipPath)) {
+			if ($zipPath !== null && $files->unlink($zipPath, $realBase)) {
 				$deletedAny = true;
 			}
 
 			$metaPath = $this->resolveContainedFile('.' . $dirName . '.meta.json');
 			if ($metaPath !== null) {
-				@unlink($metaPath);
+				$files->unlink($metaPath, $realBase);
 			}
 
 			foreach (['png', 'jpg', 'jpeg', 'webp', 'gif'] as $ext) {
 				$preview = $this->resolveContainedFile('.' . $dirName . '.preview.' . $ext);
 				if ($preview !== null) {
-					@unlink($preview);
+					$files->unlink($preview, $realBase);
 				}
 			}
 
 			// Clean leftover tmp zips
 			foreach (glob($base . $dirName . '.zip.tmp.*') ?: [] as $tmpFile) {
 				if (is_file($tmpFile) && !is_link($tmpFile)) {
-					@unlink($tmpFile);
+					$realTmp = realpath($tmpFile);
+					if ($realTmp !== false && str_starts_with($realTmp, $basePrefix)) {
+						$files->unlink($realTmp, $realBase);
+					}
 				}
 			}
 
@@ -570,6 +604,9 @@ class ProfileRepository extends Wire
 	 */
 	public function pruneStaleArtifacts(int $ttlSeconds = 86400): int
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return 0;
+		}
 		$realBase = realpath($this->getBasePath());
 		if ($realBase === false || is_link($this->getBasePath())) {
 			return 0;
@@ -577,6 +614,7 @@ class ProfileRepository extends Wire
 		$basePrefix = rtrim($realBase, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
 		$cutoff = time() - max(60, $ttlSeconds);
 		$pruned = 0;
+		$files = $this->wire()->files;
 
 		$jobsDir = $this->getJobsPath();
 		$realJobs = is_dir($jobsDir) && !is_link($jobsDir) ? realpath($jobsDir) : false;
@@ -594,7 +632,7 @@ class ProfileRepository extends Wire
 				if ($mtime <= 0 || $mtime >= $cutoff) {
 					continue;
 				}
-				if (is_file($candidate) && str_ends_with($entry, '.json') && @unlink($candidate)) {
+				if (is_file($candidate) && str_ends_with($entry, '.json') && $files->unlink($candidate, $realJobs)) {
 					$pruned++;
 				} elseif (is_dir($candidate) && str_starts_with($entry, 'stage-') && $this->recursiveRemoveDir($candidate)) {
 					$pruned++;
@@ -615,7 +653,7 @@ class ProfileRepository extends Wire
 					continue;
 				}
 				$mtime = (int) (@filemtime($candidate) ?: 0);
-				if ($mtime > 0 && $mtime < $cutoff && @unlink($candidate)) {
+				if ($mtime > 0 && $mtime < $cutoff && $files->unlink($candidate, $realUploads)) {
 					$pruned++;
 				}
 			}
@@ -648,7 +686,7 @@ class ProfileRepository extends Wire
 				try {
 					if (@flock($fp, LOCK_EX | LOCK_NB)) {
 						try {
-							if (@unlink($realCandidate)) {
+							if ($files->unlink($realCandidate, $realLocks)) {
 								$pruned++;
 							}
 						} finally {
@@ -666,6 +704,9 @@ class ProfileRepository extends Wire
 
 	public function recursiveRemoveDir(string $dir): bool
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return false;
+		}
 		if (!is_dir($dir) || is_link($dir)) {
 			return false;
 		}
@@ -679,6 +720,7 @@ class ProfileRepository extends Wire
 			return false;
 		}
 
+		$files = $this->wire()->files;
 		$items = new \RecursiveIteratorIterator(
 			new \RecursiveDirectoryIterator($realDir, \FilesystemIterator::SKIP_DOTS),
 			\RecursiveIteratorIterator::CHILD_FIRST,
@@ -686,13 +728,15 @@ class ProfileRepository extends Wire
 		foreach ($items as $item) {
 			/** @var \SplFileInfo $item */
 			if ($item->isLink() || $item->isFile()) {
-				@unlink($item->getPathname());
+				$files->unlink($item->getPathname(), $realDir);
 			} elseif ($item->isDir()) {
-				@rmdir($item->getPathname());
+				$files->rmdir($item->getPathname(), false, ['limitPath' => $realDir]);
 			}
 		}
 
-		return @rmdir($realDir);
+		$limitRoot = $realDir === $realBase ? dirname($realBase) : $realBase;
+
+		return $files->rmdir($realDir, false, ['limitPath' => $limitRoot]);
 	}
 
 	private function resolveContainedFile(string $relativePath): ?string

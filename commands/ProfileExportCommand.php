@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Totoglu\ProcessReactExportProfile\Commands;
 
+use Laravel\Prompts\Prompt;
 use ProcessWire\ProcessWire;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -43,12 +44,15 @@ final class ProfileExportCommand extends Command
 
 	protected function execute(InputInterface $input, OutputInterface $output): int
 	{
-		\Laravel\Prompts\Prompt::setOutput($output);
+		Prompt::setOutput($output);
 		$asJson = (bool) $input->getOption('json');
 
 		$pw = ProcessWire::getCurrentInstance();
 		if (!$pw instanceof ProcessWire) {
 			return $this->failCommand($output, $asJson, 'PW_NOT_BOOTED', 'ProcessWire runtime is not booted.');
+		}
+		if ((bool) $pw->config->demo && !(bool) $input->getOption('dry-run')) {
+			return $this->failCommand($output, $asJson, 'DEMO_MODE', 'Profile export is disabled in demo mode.');
 		}
 		if ($pw->modules->isInstalled('ProcessReactExportProfile')) {
 			$pw->modules->getModule('ProcessReactExportProfile', ['noPermissionCheck' => true]);

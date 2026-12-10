@@ -51,6 +51,9 @@ class ChunkedExportRunner extends Wire
 		string $ownModuleDir = 'ProcessReactExportProfile',
 		int $actorId = 0,
 	): array {
+		if ((bool) $this->wire()->config->demo) {
+			throw new \RuntimeException('Profile exports are disabled in demo mode.');
+		}
 		$this->wireDependencies();
 
 		if (!$this->repository->ensureDirectories()) {
@@ -68,7 +71,7 @@ class ChunkedExportRunner extends Wire
 		$dirName = $plan->profileDirectoryName();
 		$stagingDir = $this->repository->getJobsPath() . 'stage-' . $jobId . '/';
 
-		if (!@mkdir($stagingDir . 'install/files', 0755, true) && !is_dir($stagingDir . 'install/files')) {
+		if (!$this->wire()->files->mkdir($stagingDir . 'install/files', true) && !is_dir($stagingDir . 'install/files')) {
 			throw new \RuntimeException('Failed to create staging directory.');
 		}
 
@@ -113,6 +116,9 @@ class ChunkedExportRunner extends Wire
 	 */
 	public function runStep(string $jobId, MergedContributorRules $rules, int $batchSize = self::DEFAULT_BATCH_SIZE): array
 	{
+		if ((bool) $this->wire()->config->demo) {
+			throw new \RuntimeException('Profile exports are disabled in demo mode.');
+		}
 		if (preg_match('/^[a-f0-9]{16,32}$/', $jobId) !== 1) {
 			throw new \RuntimeException('Invalid export job ID.');
 		}
@@ -289,7 +295,7 @@ class ChunkedExportRunner extends Wire
 
 		$assetsIndexStub = dirname(__DIR__, 2) . '/stubs/assets-index.php.stub';
 		if (is_file($assetsIndexStub)) {
-			@mkdir($stagingDir . 'assets', 0755, true);
+			$this->wire()->files->mkdir($stagingDir . 'assets', true);
 			@copy($assetsIndexStub, $stagingDir . 'assets/index.php');
 		}
 
@@ -512,11 +518,12 @@ class ChunkedExportRunner extends Wire
 					$this->cleanupStagingDir($stagingDir);
 				}
 
-				if (!$createZip && is_file($zipPath)) {
-					@unlink($zipPath);
+				$files = $this->wire()->files;
+				if (!$createZip && is_file($zipPath) && !is_link($zipPath)) {
+					$files->unlink($zipPath, $base);
 				}
-				if ($zipBackupPath !== null && is_file($zipBackupPath)) {
-					@unlink($zipBackupPath);
+				if ($zipBackupPath !== null && is_file($zipBackupPath) && !is_link($zipBackupPath)) {
+					$files->unlink($zipBackupPath, $base);
 				}
 			} catch (\Throwable $e) {
 				if ($backupDir !== null && is_dir($backupDir) && !is_dir($finalDir)) {
@@ -647,7 +654,7 @@ class ChunkedExportRunner extends Wire
 		$file = $this->repository->getJobsPath() . $jobId . '.json';
 		$json = json_encode($state, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 		if (is_string($json)) {
-			ProfileRepository::writeFileAtomically($file, $json);
+			ProfileRepository::writeFileAtomically($file, $json, $this->wire()->files);
 		}
 	}
 
