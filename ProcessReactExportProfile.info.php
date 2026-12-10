@@ -6,7 +6,7 @@ namespace ProcessWire;
 
 return [
 	'title' => 'Export Site Profile',
-	'version' => 101,
+	'version' => 102,
 	'summary' => 'Export modern, verified ProcessWire site profiles with secret scrubbing, reusable presets, and CLI automation.',
 	'author' => 'Iskender TOTOGLU',
 	'href' => 'https://github.com/trk/ProcessReactExportProfile',
