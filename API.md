@@ -115,7 +115,7 @@ Mounted at **Setup > Export Site Profile** (`{admin}/setup/react-export-profile/
 - `ChunkedExportRunner::runStep(string $jobId, MergedContributorRules $rules, int $batchSize = self::DEFAULT_BATCH_SIZE): array`
 - `ChunkedExportRunner::getJobActorId(string $jobId): ?int`
 - `ChunkedExportRunner::runAll(ExportPlan $plan, MergedContributorRules $rules, bool $allowCustomFinishPhp = false, string $ownModuleDir = 'ProcessReactExportProfile', int $maxSteps = 500): array`
-- `ProfileRepository::writeFileAtomically(string $path, string $contents): bool`
+- `ProfileRepository::writeFileAtomically(string $path, string $contents, ?WireFileTools $files = null): bool`
 - `ProfileRepository::withLock(string $lockName, callable $callback): mixed`
 - `ProfileRepository::withSlugLock(string $slug, callable $callback): mixed`
 - `ProfileRepository::withJobLock(string $jobId, callable $callback): mixed`
